@@ -102,6 +102,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 *{box-sizing:border-box}body{margin:0;background:#f8f5ed;color:#173d36;font:15px/1.45 system-ui}#app{display:flex;flex-direction:column;height:100vh;height:100dvh}header,nav,footer,.bar,form{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,nav,footer{padding:12px 3%}header{background:#113f36;color:white;justify-content:space-between}h1,h2{font-family:Georgia,serif;margin:0;font-weight:normal}h1{font-size:26px}header small{color:#f4d6a2}button,input,select{font:inherit;border:1px solid #d0d4c8;border-radius:7px;color:inherit;background:white;padding:8px 12px;min-width:0}button{cursor:pointer}button:hover{border-color:#99763d;background:#fff5d9;color:#553910}button:disabled{opacity:.5;cursor:default}.primary{background:#14624f;color:white;border-color:#14624f}.gold{background:#f5dba7;color:#392b11}.red{color:#9d3030}header button{color:#173d36}nav,footer{background:#fffef9;border-bottom:1px solid #dfd9c9}nav input{width:185px}main{flex:1;min-height:0;overflow:auto;cursor:grab;background:radial-gradient(#d6d4c8 .7px,transparent .8px) 0 0/18px 18px}svg{display:block}g[data-p]{cursor:pointer}g[data-p]:hover rect,.chosen rect{stroke:#aa680c;stroke-width:3;fill:#fff0c6}footer{border-top:1px solid #ddd4c2}#who{flex:1;min-width:240px}#who strong{font: bold 19px Georgia,serif}#who div,small,#status{font-size:13px}#status{background:#e9eee5;padding:6px 3%}dialog{border:none;border-radius:15px;max-width:min(475px,94vw);width:100%;padding:24px;color:inherit}dialog::backdrop{background:#09231fc4}dialog form{display:grid;gap:12px}dialog label{display:grid;gap:4px}dialog p{margin:5px 0 10px}dialog .bar{margin-top:10px}#count{font-size:13px}button:focus-visible,g:focus-visible{outline:3px solid #dfaa48}
 @media(max-width:690px){body{font-size:13px}header,nav,footer{padding:7px 10px;gap:5px}h1{font-size:20px}button,input,select{padding:7px 8px}nav input{width:130px}#who{min-width:100%}#who strong{font-size:16px}#status{font-size:11px}header small{display:block}#who div{max-height:42px;overflow:auto}}
 main{touch-action:none;user-select:none}#filters{background:#e9eee5;padding:7px 3%;display:flex;gap:9px;align-items:center;flex-wrap:wrap}#pct{font-weight:bold;min-width:50px;text-align:center}#filters button,#filters select{padding:5px 9px}#scopeInfo{flex:1;font-size:13px}#preview{padding:10px;background:#eef4ed;border-radius:8px}#who div{max-width:65vw}button[hidden]{display:none}@media(max-width:690px){#filters{gap:4px;padding:5px 10px}#scopeInfo{min-width:100%;font-size:11px}#who div{max-width:92vw}#status{max-height:42px;overflow:auto}nav{gap:4px}#app{min-height:510px}} #ghost{position:fixed;pointer-events:none;z-index:6;max-width:196px;background:#174738;color:white;border-radius:8px;padding:9px;font-size:13px}.editing g[data-p]{cursor:move}.editing .drop rect{stroke:#098544;stroke-width:4;fill:#cef6da}.editing .lifted{opacity:.35}#sort{background:#fff2ce;border-color:#bd9651} #sample{display:grid;place-items:center;background:#f2f1ea;border-radius:10px;padding:8px}#sample svg{max-width:100%;height:auto}dialog input[type=range]{width:100%;accent-color:#14624f;padding:0}dialog label b{float:right;font-weight:600}dialog{max-height:93dvh;overflow:auto}#who strong{font:700 19px "Segoe UI",Arial,sans-serif} body,main,#app{background:#f6efdd;color:#503821}header{background:#fbf6e9;color:#76261e;border-top:4px solid #89652f;border-bottom:4px double #a17b40;padding:9px 3%}h1{font:700 42px/1.12 "Cormorant Garamond",Georgia,serif}header small,#status,#scopeInfo,#who div,small{font:400 14px/1.4 "EB Garamond",Georgia,serif;color:#594329}#who strong{font:700 20px "Playfair Display",Georgia,serif;color:#812b22}h2{font:700 30px "Cormorant Garamond",Georgia,serif;color:#812b22}nav,footer,dialog{background:#fffbf1;color:#503821}#filters,#status,#sample,#preview{background:#eee4cc}button,input,select,header button,#sort{background:#fffcf5;border-color:#cab490;color:#5e4126;border-radius:4px}.primary,.gold{background:#812b22;color:#fffcf5;border-color:#6d211b}.gold{background:#74501f;border-color:#74501f}g[data-p]:hover rect,.chosen rect{stroke:#815518;fill:#fff0ce;stroke-width:2}.chosen rect{stroke:#842e23;stroke-width:3}dialog input[type=range]{accent-color:#812b22}#ghost{background:#74291e}#space{rx:0;fill:#fcebc1;stroke:#845f24}@media(max-width:690px){header{padding:5px 10px}#who strong{font-size:17px}#status{font-size:13px}#app{min-height:560px}}
+#journal{background:#fffbef;border-bottom:1px solid #b9a174;padding:7px 3%;font:14px system-ui}#notice{flex:1;min-width:165px;overflow-wrap:anywhere}#journalTitle{color:#7c281d;margin-right:14px}#journalText{font-size:13px}#journal button{padding:6px 12px}#activity{max-height:17vh;overflow:auto}#activity ol{padding:0;list-style:none;margin:6px 0}#activity li{padding:5px 0;border-top:1px solid #eadecb;overflow-wrap:anywhere}#activity time{color:#856431;margin-right:8px}#commit:disabled{opacity:.58} @media(max-width:720px){#journal{padding:5px 10px;font-size:13px}#notice{min-width:100%}#journal button{padding:5px 8px}#journalText{font-size:12px}#journal .bar{gap:4px}#app{min-height:720px}}
 </style></head><body><div id="app"></div><script id="seed" type="application/json">[{"id":8,"up":7,"level":14,"members":[{"id":8,"name":"ĐỜI THỨ 6","sex":0,"note":""}]},{"id":7,"up":6,"level":13,"members":[{"id":7,"name":"ĐỜI THỨ 5","sex":0,"note":""}]},{"id":9,"up":8,"level":15,"members":[{"id":9,"name":"ĐỜI THỨ 7","sex":0,"note":""}]},{"id":4,"up":0,"level":10,"members":[{"id":4,"name":"ĐỜI THỨ 2","sex":0,"note":""}]},{"id":5,"up":4,"level":11,"members":[{"id":5,"name":"ĐỜI THỨ 3","sex":0,"note":""}]},{"id":6,"up":5,"level":12,"members":[{"id":6,"name":"ĐỜI THỨ 4","sex":0,"note":""}]},{"id":10,"up":9,"level":16,"members":[{"id":10,"name":"ĐỜI THỨ 8","sex":0,"note":""}]},{"id":25,"up":23,"level":15,"members":[{"id":25,"name":"ĐINH THỊ DUNG","sex":1,"note":""}]},{"id":23,"up":20,"level":14,"members":[{"id":23,"name":"ĐINH QUANG SÁCH","sex":0,"note":"TRƯỞNG HỌ"},{"id":24,"name":"KHUẤT THỊ LIÊN","sex":1,"note":""}]},{"id":26,"up":23,"level":15,"members":[{"id":26,"name":"ĐINH THỊ HÒA","sex":1,"note":""}]},{"id":29,"up":27,"level":16,"members":[{"id":29,"name":"ĐINH AN KHÁNH","sex":0,"note":"2005"}]},{"id":27,"up":23,"level":15,"members":[{"id":27,"name":"ĐINH QUANG TUẤN","sex":0,"note":"1977"},{"id":28,"name":"NGUYỄN THỊ NGÀN","sex":1,"note":"1984"}]},{"id":30,"up":27,"level":16,"members":[{"id":30,"name":"ĐINH MINH PHONG","sex":0,"note":"2010"}]},{"id":32,"up":20,"level":14,"members":[{"id":32,"name":"ĐINH THỊ HOAN","sex":1,"note":""}]},{"id":31,"up":27,"level":16,"members":[{"id":31,"name":"ĐINH BẢO TRÂN","sex":1,"note":"2024"}]},{"id":35,"up":33,"level":15,"members":[{"id":35,"name":"ĐINH THỊ KHÁNH HẰNG","sex":1,"note":"1986 – 1994"}]},{"id":20,"up":18,"level":13,"members":[{"id":20,"name":"ĐINH QUANG ĐÁN","sex":0,"note":"TRƯỞNG HỌ · 1992"},{"id":21,"name":"KIỀU THỊ HẤN","sex":1,"note":""},{"id":22,"name":"KHUẤT THỊ BÉ","sex":1,"note":"1923 – 2012"}]},{"id":36,"up":33,"level":15,"members":[{"id":36,"name":"ĐINH QUANG THĂNG","sex":0,"note":"1992"},{"id":37,"name":"ĐỖ MAI HƯƠNG","sex":1,"note":"1995"}]},{"id":33,"up":20,"level":14,"members":[{"id":33,"name":"ĐINH QUANG VỌNG","sex":0,"note":"1959"},{"id":34,"name":"KIỀU THỊ KHUYÊN","sex":1,"note":"1960"}]},{"id":38,"up":36,"level":16,"members":[{"id":38,"name":"ĐINH MAI PHƯƠNG","sex":1,"note":"2025"}]},{"id":39,"up":33,"level":15,"members":[{"id":39,"name":"ĐINH QUANG BÌNH","sex":0,"note":"1995"},{"id":40,"name":"NGUYỄN QUỲNH ANH","sex":1,"note":"1995"}]},{"id":41,"up":39,"level":16,"members":[{"id":41,"name":"ĐINH NGỌC QUỲNH CHI","sex":1,"note":"2021"}]},{"id":42,"up":20,"level":14,"members":[{"id":42,"name":"ĐINH THỊ NHUNG","sex":1,"note":"1962"}]},{"id":50,"up":18,"level":13,"members":[{"id":50,"name":"ĐINH THỊ TIẾN","sex":1,"note":""}]},{"id":45,"up":43,"level":15,"members":[{"id":45,"name":"ĐINH QUANG CHÚC","sex":0,"note":"1990"},{"id":46,"name":"DƯƠNG DIỄM THI","sex":1,"note":"1990"}]},{"id":51,"up":18,"level":13,"members":[{"id":51,"name":"ĐINH QUANG CHIẾN","sex":0,"note":"1940"}]},{"id":43,"up":20,"level":14,"members":[{"id":43,"name":"ĐINH QUANG HY","sex":0,"note":"1965"},{"id":44,"name":"KHUẤT THỊ HỌA","sex":1,"note":"1968"}]},{"id":52,"up":18,"level":13,"members":[{"id":52,"name":"ĐINH THỊ KIẾN","sex":1,"note":"1992"}]},{"id":47,"up":43,"level":15,"members":[{"id":47,"name":"ĐINH QUANG LONG","sex":0,"note":"1993"},{"id":48,"name":"NGUYỄN THỊ DIỆU HÒA","sex":1,"note":"1996"}]},{"id":53,"up":18,"level":13,"members":[{"id":53,"name":"ĐINH QUANG VIỆT","sex":0,"note":"1940"}]},{"id":49,"up":47,"level":16,"members":[{"id":49,"name":"ĐINH NGUYÊN VŨ","sex":0,"note":"2024"}]},{"id":58,"up":56,"level":15,"members":[{"id":58,"name":"ĐINH THỊ NHƯ","sex":1,"note":""}]},{"id":59,"up":56,"level":15,"members":[{"id":59,"name":"ĐINH TUẤN CƯỜNG","sex":0,"note":""},{"id":60,"name":"KHUẤT THỊ NHUNG","sex":1,"note":""}]},{"id":61,"up":59,"level":16,"members":[{"id":61,"name":"ĐINH SƠN KIỆT","sex":0,"note":""}]},{"id":56,"up":54,"level":14,"members":[{"id":56,"name":"ĐINH QUANG HÙNG","sex":0,"note":""},{"id":57,"name":"KHUẤT THỊ MÔN","sex":1,"note":"1958 – 2015"}]},{"id":62,"up":59,"level":16,"members":[{"id":62,"name":"ĐINH ĐAN LÊ","sex":1,"note":""}]},{"id":65,"up":63,"level":16,"members":[{"id":65,"name":"ĐINH HẠ VY","sex":1,"note":"2015"}]},{"id":63,"up":56,"level":15,"members":[{"id":63,"name":"ĐINH VĂN THI","sex":0,"note":"1987"},{"id":64,"name":"NGUYỄN THỊ PHƯỢNG","sex":1,"note":"1992"}]},{"id":66,"up":63,"level":16,"members":[{"id":66,"name":"ĐINH NGUYÊN KHANG","sex":0,"note":"2017"}]},{"id":67,"up":63,"level":16,"members":[{"id":67,"name":"ĐINH NGUYỄN GIA BẢO","sex":0,"note":"2024"}]},{"id":18,"up":16,"level":12,"members":[{"id":18,"name":"ĐINH QUANG ĐẢN","sex":0,"note":""},{"id":19,"name":"NGUYỄN THỊ THÌN","sex":1,"note":""}]},{"id":71,"up":70,"level":16,"members":[{"id":71,"name":"ĐINH THÙY DƯƠNG","sex":1,"note":"2011"}]},{"id":68,"up":54,"level":14,"members":[{"id":68,"name":"ĐINH TIẾN MẠNH","sex":0,"note":"1958"},{"id":69,"name":"NGUYỄN THỊ HÒA","sex":1,"note":"1960"}]},{"id":70,"up":68,"level":15,"members":[{"id":70,"name":"ĐINH QUANG TUẤN","sex":0,"note":"1984"}]},{"id":72,"up":70,"level":16,"members":[{"id":72,"name":"ĐINH PHƯƠNG MAI","sex":1,"note":"2016"}]},{"id":54,"up":18,"level":13,"members":[{"id":54,"name":"ĐINH QUANG VỊ","sex":0,"note":"2018"},{"id":55,"name":"KHUẤT THỊ BÁCH","sex":1,"note":"1930 – 2009"}]},{"id":73,"up":68,"level":15,"members":[{"id":73,"name":"ĐINH THỊ PHƯƠNG THẢO","sex":1,"note":"1986"}]},{"id":74,"up":54,"level":14,"members":[{"id":74,"name":"ĐINH THỊ MINH","sex":1,"note":""}]},{"id":82,"up":18,"level":13,"members":[{"id":82,"name":"ĐINH QUANG...","sex":0,"note":""}]},{"id":75,"up":54,"level":14,"members":[{"id":75,"name":"ĐINH THỊ ĐỨC","sex":1,"note":""}]},{"id":78,"up":76,"level":15,"members":[{"id":78,"name":"ĐINH NGUYỄN HƯƠNG LINH","sex":1,"note":"1999"}]},{"id":76,"up":54,"level":14,"members":[{"id":76,"name":"ĐINH QUANG DŨNG","sex":0,"note":"1969"},{"id":77,"name":"NGUYỄN THỊ MAI HƯƠNG","sex":1,"note":"1979"}]},{"id":79,"up":76,"level":15,"members":[{"id":79,"name":"ĐINH HÀ PHƯƠNG","sex":1,"note":"2004"}]},{"id":80,"up":76,"level":15,"members":[{"id":80,"name":"ĐINH XUÂN LƯƠNG","sex":0,"note":"2008"}]},{"id":81,"up":54,"level":14,"members":[{"id":81,"name":"ĐINH THỊ HẠNH","sex":1,"note":""}]},{"id":87,"up":85,"level":15,"members":[{"id":87,"name":"ĐINH QUỐC ĐẠI","sex":0,"note":"1993"},{"id":88,"name":"VŨ THỊ THANH HUYỀN","sex":1,"note":"1996"}]},{"id":85,"up":83,"level":14,"members":[{"id":85,"name":"ĐINH QUANG PHÚC","sex":0,"note":"TỊNH PHÚC · 1967 – 2018"},{"id":86,"name":"CAO THỊ SAO","sex":1,"note":"1972"}]},{"id":89,"up":87,"level":16,"members":[{"id":89,"name":"ĐINH NGỌC THANH TÂM","sex":1,"note":"2024"}]},{"id":90,"up":85,"level":15,"members":[{"id":90,"name":"ĐINH QUANG LƯỢNG","sex":0,"note":"1996"}]},{"id":91,"up":83,"level":14,"members":[{"id":91,"name":"ĐINH THỊ THANH","sex":1,"note":""}]},{"id":92,"up":83,"level":14,"members":[{"id":92,"name":"ĐINH THỊ THU","sex":1,"note":""}]},{"id":83,"up":18,"level":13,"members":[{"id":83,"name":"ĐINH QUANG HỒ","sex":0,"note":"1942"},{"id":84,"name":"KHUẤT THỊ MÙI","sex":1,"note":"1942"}]},{"id":93,"up":83,"level":14,"members":[{"id":93,"name":"ĐINH THỊ THỦY","sex":1,"note":""}]},{"id":94,"up":83,"level":14,"members":[{"id":94,"name":"ĐINH QUANG THẮNG","sex":0,"note":""},{"id":95,"name":"VŨ THỊ LOAN","sex":1,"note":""}]},{"id":96,"up":94,"level":15,"members":[{"id":96,"name":"ĐINH CÔNG THÀNH","sex":0,"note":"2008"}]},{"id":15,"up":11,"level":11,"members":[{"id":15,"name":"ĐINH QUANG KHAM","sex":0,"note":""}]},{"id":97,"up":94,"level":15,"members":[{"id":97,"name":"ĐINH CÔNG HẢI","sex":0,"note":"2012"}]},{"id":16,"up":11,"level":11,"members":[{"id":16,"name":"ĐINH QUANG LÀN","sex":0,"note":""},{"id":17,"name":"KỊ BÀ","sex":1,"note":""}]},{"id":105,"up":103,"level":15,"members":[{"id":105,"name":"ĐINH THỊ HẰNG","sex":1,"note":"1972"}]},{"id":98,"up":83,"level":14,"members":[{"id":98,"name":"ĐINH THỊ THỊNH","sex":1,"note":""}]},{"id":108,"up":106,"level":16,"members":[{"id":108,"name":"ĐINH THỊ HUYỀN","sex":1,"note":"2002"}]},{"id":106,"up":103,"level":15,"members":[{"id":106,"name":"ĐINH QUANG ĐĂNG","sex":0,"note":"1975"},{"id":107,"name":"KHUẤT THỊ NGA","sex":1,"note":"1979"}]},{"id":150,"up":11,"level":11,"members":[{"id":150,"name":"ĐINH QUANG NINH","sex":0,"note":""}]},{"id":109,"up":106,"level":16,"members":[{"id":109,"name":"ĐINH KHÁNH NGUYÊN","sex":0,"note":"2005"}]},{"id":110,"up":106,"level":16,"members":[{"id":110,"name":"ĐINH XUÂN ĐÌNH","sex":0,"note":"2009"}]},{"id":103,"up":101,"level":14,"members":[{"id":103,"name":"ĐINH QUANG ĐO","sex":0,"note":"1949 – 2012"},{"id":104,"name":"KHUẤT THỊ HẬU","sex":1,"note":"1947"}]},{"id":113,"up":111,"level":16,"members":[{"id":113,"name":"ĐINH TÚ QUYÊN","sex":1,"note":"2003"}]},{"id":111,"up":103,"level":15,"members":[{"id":111,"name":"ĐINH THANH TUẤN","sex":0,"note":"1979"},{"id":112,"name":"PHÙNG THỊ MƯỜI","sex":1,"note":"1982"}]},{"id":114,"up":111,"level":16,"members":[{"id":114,"name":"ĐINH KHÁNH ĐẠT","sex":0,"note":"2005"}]},{"id":238,"up":237,"level":2,"members":[{"id":238,"name":"ĐINH VĂN LÃNG","sex":0,"note":"Tự: Phúc Hải Kỵ: 14/5 âm lịch"}]},{"id":239,"up":238,"level":3,"members":[{"id":239,"name":"ĐINH QUANG HIỂN","sex":0,"note":"Hiệu: Phúc Trạch Kỵ: 20/7 âm lịch"}]},{"id":240,"up":239,"level":4,"members":[{"id":240,"name":"ĐINH QUANG VẠN","sex":0,"note":"Hiệu: Thuận Tâm Kỵ: 19/5 âm lịch"}]},{"id":241,"up":240,"level":5,"members":[{"id":241,"name":"ĐINH TRUNG CHÍNH","sex":0,"note":"Hiệu: Đức Tin Kỵ: 16/6 âm lịch"}]},{"id":242,"up":241,"level":6,"members":[{"id":242,"name":"ĐINH BÁ TRUNG","sex":0,"note":"Hiệu: Đức Tín Kỵ: 24/5 âm lịch"}]},{"id":243,"up":242,"level":7,"members":[{"id":243,"name":"ĐINH QUANG THẬN","sex":0,"note":""}]},{"id":244,"up":243,"level":8,"members":[{"id":244,"name":"ĐINH QUANG TÍCH","sex":0,"note":""}]},{"id":237,"up":null,"level":1,"members":[{"id":237,"name":"ĐINH TƯỚNG CÔNG","sex":0,"note":"Tự: Quang Nhu Kỵ: 12/3 âm lịch"}]},{"id":115,"up":111,"level":16,"members":[{"id":115,"name":"ĐINH MINH NHẬT","sex":0,"note":"2012"}]},{"id":0,"up":244,"level":9,"members":[{"id":0,"name":"TỔ CHI: ĐINH QUANG LÂM","sex":0,"note":""},{"id":2,"name":"NGUYỄN THỊ : HIỆU TỪ ĐẠO","sex":1,"note":""},{"id":3,"name":"KIỀU THỊ","sex":1,"note":"HIỆU: TỪ KHÁNH"},{"id":1,"name":"NGUYỄN THỊ","sex":1,"note":"HIỆU: TỪ KHA"}]},{"id":116,"up":103,"level":15,"members":[{"id":116,"name":"ĐINH QUANG PHƯỢNG","sex":0,"note":"1981"},{"id":117,"name":"KHUẤT THỊ SEN","sex":1,"note":"LY HÔN · 1985"}]},{"id":118,"up":116,"level":16,"members":[{"id":118,"name":"ĐINH PHƯƠNG NHI","sex":1,"note":"2012"}]},{"id":119,"up":116,"level":16,"members":[{"id":119,"name":"CHÁU LẪN","sex":1,"note":""}]},{"id":122,"up":120,"level":15,"members":[{"id":122,"name":"ĐINH QUANG HUY","sex":0,"note":"1984 – 2003"}]},{"id":101,"up":99,"level":13,"members":[{"id":101,"name":"ĐINH QUANG TỴ","sex":0,"note":"1926 – 2017"},{"id":102,"name":"KIỀU THỊ MẪN","sex":1,"note":"1924 – 2000"}]},{"id":120,"up":101,"level":14,"members":[{"id":120,"name":"ĐINH QUANG TY","sex":0,"note":"1953"},{"id":121,"name":"NGUYỄN THỊ KIM OANH","sex":1,"note":"1958 – 2022"}]},{"id":123,"up":120,"level":15,"members":[{"id":123,"name":"ĐINH QUYẾT THẮNG","sex":0,"note":"1990 – 1990"}]},{"id":124,"up":120,"level":15,"members":[{"id":124,"name":"ĐINH VIỆT HƯNG","sex":0,"note":"1991"}]},{"id":132,"up":99,"level":13,"members":[{"id":132,"name":"ĐINH THỊ GIỮA","sex":1,"note":"1931"}]},{"id":125,"up":120,"level":15,"members":[{"id":125,"name":"ĐINH MINH PHƯƠNG","sex":1,"note":"2007"}]},{"id":11,"up":0,"level":10,"members":[{"id":11,"name":"ĐINH QUANG TÂM","sex":0,"note":"Văn Cựu"},{"id":14,"name":"KHUẤT THỊ","sex":1,"note":"TỪ NGHĨA"},{"id":13,"name":"NGUYỄN THỊ","sex":1,"note":"TỪ NHÂN"},{"id":12,"name":"HOÀNG THỊ","sex":1,"note":"TỪ LƯỢNG"}]},{"id":133,"up":99,"level":13,"members":[{"id":133,"name":"ĐINH THỊ BIÊN","sex":1,"note":"1936"}]},{"id":128,"up":126,"level":15,"members":[{"id":128,"name":"ĐINH THỊ QUỲNH","sex":1,"note":"1988"}]},{"id":126,"up":101,"level":14,"members":[{"id":126,"name":"ĐINH QUANG ĐỨC","sex":0,"note":"1960"},{"id":127,"name":"VŨ THỊ NHUNG","sex":0,"note":"1962"}]},{"id":129,"up":126,"level":15,"members":[{"id":129,"name":"ĐINH THỊ MAI","sex":1,"note":"1988 – 1993"}]},{"id":130,"up":126,"level":15,"members":[{"id":130,"name":"ĐINH THANH TÙNG","sex":0,"note":"1994"}]},{"id":99,"up":16,"level":12,"members":[{"id":99,"name":"ĐINH QUANG THỤ","sex":0,"note":""},{"id":100,"name":"KIỀU THỊ BÉ","sex":1,"note":""}]},{"id":131,"up":101,"level":14,"members":[{"id":131,"name":"ĐINH THỊ HIỀN","sex":1,"note":"1965"}]},{"id":139,"up":137,"level":15,"members":[{"id":139,"name":"ĐINH THỊ NGỌC ANH","sex":1,"note":"1995"}]},{"id":147,"up":16,"level":12,"members":[{"id":147,"name":"ĐINH QUANG","sex":0,"note":""}]},{"id":137,"up":134,"level":14,"members":[{"id":137,"name":"ĐINH VĂN KIỆM","sex":0,"note":"1966"},{"id":138,"name":"HOÀNG THỊ HOA","sex":1,"note":"1971"}]},{"id":140,"up":137,"level":15,"members":[{"id":140,"name":"ĐINH THỊ NGỌC LINH","sex":1,"note":"2000"}]},{"id":148,"up":16,"level":12,"members":[{"id":148,"name":"ĐINH QUANG","sex":0,"note":""}]},{"id":134,"up":99,"level":13,"members":[{"id":134,"name":"ĐINH XUÂN CẦN","sex":0,"note":"1941 – 2021"},{"id":135,"name":"KHUẤT THỊ HIỂN","sex":1,"note":"1937 – 2021"},{"id":136,"name":"BÀ Ở QUẢNG NAM","sex":1,"note":""}]},{"id":149,"up":16,"level":12,"members":[{"id":149,"name":"ĐINH THỊ","sex":1,"note":""}]},{"id":141,"up":137,"level":15,"members":[{"id":141,"name":"ĐINH KHÁNH TOÀN","sex":0,"note":"2006"}]},{"id":142,"up":134,"level":14,"members":[{"id":142,"name":"ĐINH QUANG NGHIÊM","sex":0,"note":"1969 – 2005"},{"id":143,"name":"NGUYỄN THỊ MAI HƯƠNG","sex":1,"note":"1970"}]},{"id":144,"up":142,"level":15,"members":[{"id":144,"name":"ĐINH THỊ HUYỀN TRANG","sex":1,"note":"1992"}]},{"id":146,"up":99,"level":13,"members":[{"id":146,"name":"ĐINH THỊ ĐẦN","sex":1,"note":"KHÔNG BIẾT – THẤT LẠC MỘ"}]},{"id":145,"up":134,"level":14,"members":[{"id":145,"name":"ĐINH THỊ NGÂN HÀ","sex":1,"note":"1981"}]},{"id":159,"up":157,"level":15,"members":[{"id":159,"name":"ĐINH THỊ VÂN ANH","sex":1,"note":"1994"}]},{"id":157,"up":155,"level":14,"members":[{"id":157,"name":"ĐINH QUANG NINH","sex":0,"note":""},{"id":158,"name":"THÍM THÀNH","sex":1,"note":""}]},{"id":160,"up":157,"level":15,"members":[{"id":160,"name":"ĐINH THỊ HỒNG NHUNG","sex":1,"note":"1996"}]},{"id":161,"up":157,"level":15,"members":[{"id":161,"name":"ĐINH PHƯƠNG GIANG","sex":1,"note":"2004"}]},{"id":155,"up":153,"level":13,"members":[{"id":155,"name":"ĐINH QUANG VĨNH","sex":0,"note":"1939 – 2022"},{"id":156,"name":"BÀ CHẠY","sex":1,"note":""}]},{"id":162,"up":157,"level":15,"members":[{"id":162,"name":"ĐINH LONG NHẬT","sex":0,"note":"2007"}]},{"id":153,"up":151,"level":12,"members":[{"id":153,"name":"ĐINH QUANG HOÀN","sex":0,"note":""},{"id":154,"name":"CỤ BÀ","sex":1,"note":""}]},{"id":165,"up":163,"level":15,"members":[{"id":165,"name":"ĐINH QUANG TOÀN","sex":0,"note":"1999"},{"id":166,"name":"HOÀNG KIM CHI","sex":1,"note":"2004"}]},{"id":163,"up":155,"level":14,"members":[{"id":163,"name":"ĐINH QUANG AN","sex":0,"note":"1975"},{"id":164,"name":"VŨ THỊ THUẦN","sex":1,"note":"1970"}]},{"id":151,"up":11,"level":11,"members":[{"id":151,"name":"ĐINH QUANG NỘT","sex":0,"note":""},{"id":152,"name":"CỤ BÀ","sex":1,"note":""}]},{"id":167,"up":165,"level":16,"members":[{"id":167,"name":"ĐINH LONG HẢI","sex":0,"note":"2024"}]},{"id":169,"up":153,"level":13,"members":[{"id":169,"name":"ĐINH THỊ VIỄN","sex":1,"note":"1944 – 2019"}]},{"id":170,"up":151,"level":12,"members":[{"id":170,"name":"ĐINH THỊ KIÊN","sex":1,"note":""}]},{"id":168,"up":163,"level":15,"members":[{"id":168,"name":"ĐINH HẢI YẾN","sex":1,"note":"2003"}]},{"id":171,"up":151,"level":12,"members":[{"id":171,"name":"ĐINH QUANG MINH","sex":0,"note":""}]},{"id":180,"up":178,"level":14,"members":[{"id":180,"name":"ĐINH QUANG PHÚC","sex":0,"note":""},{"id":181,"name":"VỢ ĐINH QUANG PHÚC","sex":1,"note":""}]},{"id":178,"up":176,"level":13,"members":[{"id":178,"name":"ĐINH QUANG HẠNH","sex":0,"note":""},{"id":179,"name":"CỤ BÀ HẠNH","sex":1,"note":""}]},{"id":176,"up":174,"level":12,"members":[{"id":176,"name":"ĐINH QUANG TỰU","sex":0,"note":""},{"id":177,"name":"CỤ BÀ","sex":1,"note":""}]},{"id":182,"up":180,"level":15,"members":[{"id":182,"name":"ĐINH QUANG HẬU","sex":0,"note":""}]},{"id":187,"up":185,"level":14,"members":[{"id":187,"name":"ĐINH QUANG THỤY","sex":0,"note":""},{"id":188,"name":"VỢ ĐINH QUANG THỤY","sex":1,"note":""}]},{"id":174,"up":172,"level":11,"members":[{"id":174,"name":"ĐINH QUANG VẠN","sex":0,"note":""},{"id":175,"name":"CỤ BÀ","sex":1,"note":""}]},{"id":189,"up":187,"level":15,"members":[{"id":189,"name":"ĐINH QUANG ...","sex":0,"note":""}]},{"id":190,"up":187,"level":15,"members":[{"id":190,"name":"ĐINH QUANG..","sex":0,"note":""}]},{"id":185,"up":183,"level":13,"members":[{"id":185,"name":"ĐINH QUANG HỢI","sex":0,"note":""},{"id":186,"name":"BÀ HỢI","sex":1,"note":""}]},{"id":183,"up":174,"level":12,"members":[{"id":183,"name":"ĐINH QUANG TẠO","sex":0,"note":""},{"id":184,"name":"CỤ BÀ TẠO","sex":1,"note":""}]},{"id":191,"up":185,"level":14,"members":[{"id":191,"name":"ĐINH QUANG TOÀN","sex":0,"note":""},{"id":192,"name":"VỢ ĐINH QUANG TOÀN","sex":1,"note":""}]},{"id":193,"up":191,"level":15,"members":[{"id":193,"name":"ĐINH QUANG","sex":0,"note":""}]},{"id":195,"up":174,"level":12,"members":[{"id":195,"name":"ĐINH THỊ","sex":1,"note":""}]},{"id":194,"up":191,"level":15,"members":[{"id":194,"name":"ĐINH QUANG","sex":0,"note":""}]},{"id":202,"up":200,"level":14,"members":[{"id":202,"name":"ĐINH QUANG NHU","sex":0,"note":""},{"id":203,"name":"THÍM NHU","sex":1,"note":""}]},{"id":200,"up":198,"level":13,"members":[{"id":200,"name":"ĐINH QUANG HỮU","sex":0,"note":""},{"id":201,"name":"BÀ HỮU","sex":1,"note":""}]},{"id":204,"up":202,"level":15,"members":[{"id":204,"name":"ĐINH QUANG TẤN","sex":0,"note":"1993"}]},{"id":205,"up":202,"level":15,"members":[{"id":205,"name":"ĐINH QUANG LONG","sex":0,"note":""}]},{"id":210,"up":208,"level":15,"members":[{"id":210,"name":"ĐINH QUANG MINH","sex":0,"note":"1999 – 2021"}]},{"id":172,"up":0,"level":10,"members":[{"id":172,"name":"ĐINH QUANG BAN","sex":0,"note":""},{"id":173,"name":"CỤ BÀ","sex":1,"note":""}]},{"id":208,"up":206,"level":14,"members":[{"id":208,"name":"ĐINH QUANG HIỀN","sex":0,"note":""},{"id":209,"name":"THÍM THÙY","sex":1,"note":""}]},{"id":211,"up":208,"level":15,"members":[{"id":211,"name":"ĐINH THỊ THÚY","sex":1,"note":"2001"}]},{"id":235,"up":0,"level":10,"members":[{"id":235,"name":"ĐINH THỊ","sex":1,"note":""}]},{"id":212,"up":208,"level":15,"members":[{"id":212,"name":"ĐINH QUANG....","sex":0,"note":"2023"}]},{"id":236,"up":0,"level":10,"members":[{"id":236,"name":"ĐINH THỊ","sex":1,"note":""}]},{"id":215,"up":213,"level":15,"members":[{"id":215,"name":"ĐINH THỊ ...","sex":1,"note":""}]},{"id":206,"up":198,"level":13,"members":[{"id":206,"name":"ĐINH QUANG HIÊN","sex":0,"note":"2014"},{"id":207,"name":"BÀ HIÊN","sex":1,"note":""}]},{"id":213,"up":206,"level":14,"members":[{"id":213,"name":"ĐINH QUANG HIẾN","sex":0,"note":""},{"id":214,"name":"THÍM...","sex":1,"note":""}]},{"id":216,"up":213,"level":15,"members":[{"id":216,"name":"ĐINH THỊ ...","sex":1,"note":""}]},{"id":217,"up":213,"level":15,"members":[{"id":217,"name":"ĐINH THỊ ...","sex":1,"note":""}]},{"id":198,"up":196,"level":12,"members":[{"id":198,"name":"ĐINH QUANG HỰU","sex":0,"note":""},{"id":199,"name":"KIỀU THỊ..","sex":1,"note":"HIỆU: TỪ HOÀN"}]},{"id":196,"up":172,"level":11,"members":[{"id":196,"name":"ĐINH QUANG NHĨ","sex":0,"note":""},{"id":197,"name":"CỤ BÀ","sex":1,"note":"HIỆU: TỪ THIỆN"}]},{"id":218,"up":206,"level":14,"members":[{"id":218,"name":"ĐINH THỊ DUYÊN","sex":1,"note":""}]},{"id":232,"up":196,"level":12,"members":[{"id":232,"name":"ĐINH THỊ","sex":1,"note":""}]},{"id":219,"up":206,"level":14,"members":[{"id":219,"name":"ĐINH THỊ MÙI","sex":1,"note":""}]},{"id":233,"up":172,"level":11,"members":[{"id":233,"name":"ĐINH QUANG TĂNG","sex":0,"note":""}]},{"id":222,"up":220,"level":14,"members":[{"id":222,"name":"ĐINH QUANG SƠN","sex":0,"note":""}]},{"id":234,"up":172,"level":11,"members":[{"id":234,"name":"ĐINH QUANG NGỮ","sex":0,"note":""}]},{"id":220,"up":198,"level":13,"members":[{"id":220,"name":"ĐINH QUANG XUYÊN","sex":0,"note":""},{"id":221,"name":"BÀ XUYÊN","sex":1,"note":""}]},{"id":223,"up":220,"level":14,"members":[{"id":223,"name":"ĐINH QUANG HỒNG","sex":0,"note":""}]},{"id":224,"up":223,"level":15,"members":[{"id":224,"name":"ĐINH QUANG","sex":0,"note":""}]},{"id":227,"up":225,"level":14,"members":[{"id":227,"name":"ĐINH QUANG HUẤN","sex":0,"note":""},{"id":228,"name":"THÍM","sex":1,"note":""}]},{"id":225,"up":198,"level":13,"members":[{"id":225,"name":"ĐINH QUANG TUYÊN","sex":0,"note":""},{"id":226,"name":"BÀ TUYÊN","sex":1,"note":""}]},{"id":229,"up":227,"level":15,"members":[{"id":229,"name":"ĐINH QUANG","sex":0,"note":""}]},{"id":230,"up":227,"level":15,"members":[{"id":230,"name":"ĐINH QUANG","sex":0,"note":""}]},{"id":231,"up":198,"level":13,"members":[{"id":231,"name":"ĐINH THỊ XUÂN","sex":1,"note":""}]}]</script>
 <script id="logic">
 'use strict';
@@ -162,10 +163,66 @@ function memberCard(p,level,st,l=0,y=0){
  return '<g data-p="'+p.id+'" tabindex="0" role="button" transform="translate('+l+','+y+')" text-anchor="middle" font-family="'+esc(face)+'"><title>'+esc(raw+' '+p.note)+'</title><rect width="'+w+'" height="'+h+'" fill="#fffaed" stroke="#977036" stroke-width="2"/><path d="M6 6 H'+(w-6)+' V'+(h-6)+' H6 Z" fill="none" stroke="#aa8449" stroke-width="1"/><path d="M17 36 H'+(mid-7)+' M'+(mid+7)+' 36 H'+(w-17)+'" stroke="#bf9c62" stroke-width=".9"/><path d="M'+mid+' 32 l4 4 -4 4 -4 -4 Z" fill="#967033"/><g font-family="EB Garamond,Georgia,serif" font-weight="400" font-size="14" fill="#634624"><text x="17" y="26" text-anchor="start">Đời '+level+'</text><text x="'+(w-17)+'" y="26" text-anchor="end">'+(chief?'Tổ chi · ':level===1?'Thủy tổ · ':'')+['Nam','Nữ','Chưa rõ'][p.sex]+'</text></g>'+names.map((t,j)=>row(t,top+z*(.94+j*1.21),z,700,'#812b22')).join('')+notes.map((t,j)=>row(t,top+titleH+18+j*17,14,400,'#594329')).join('')+'</g>'
 }
 
-function savePoint(){historyStack.push(JSON.stringify([tree,sel,styleCard]));if(historyStack.length>40)historyStack.shift();dirty=true}
+const storageName='dinh:tree:local:v1'+(typeof location!=='undefined'&&location.protocol==='file:'?':file:'+location.pathname+':'+Array.from($('seed').textContent).reduce((n,c)=>Math.imul(n^c.charCodeAt(0),16777619)>>>0,2166136261):'');
+let saved=null,savedTime='',changes=[],cacheRaw=null,conflict=false,writeFailed=false,recovered=false,pendingWrite=false,previousLog=[];
+const snapshot=()=>JSON.stringify([tree,sel,styleCard]);
+function savePoint(note='Cập nhật gia phả'){
+ historyStack.push(snapshot());if(historyStack.length>40)historyStack.shift();
+ changes.push({text:note,time:new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})});
+ dirty=true;pendingWrite=true;recovered=false
+}
+function restoreSnapshot(raw){
+ let [a,id,st]=JSON.parse(raw);
+ if(!Array.isArray(a)||!a.length||!a.some(t=>t.up===null)||!fonts[st.font]||!Number.isFinite(st.w)||!Number.isFinite(st.h)||!Number.isFinite(st.size))throw Error();
+ let map=new Map(a.map(t=>[t.id,t]));
+ if(map.size!==a.length||a.filter(t=>t.up===null).length!==1||a.some(t=>!t.members?.length||!Number.isInteger(t.level)||(t.up!==null&&map.get(t.up)?.level!==t.level-1)))throw Error();
+ tree=a;styleCard=st;sel=family(id)?id:root().members[0].id
+}
+function startStore(){
+ saved=snapshot();if(locked)return;
+ try{
+  cacheRaw=localStorage.getItem(storageName);if(!cacheRaw)return;
+  const obj=JSON.parse(cacheRaw);
+  if(!obj.saved||!Array.isArray(obj.log)||!Array.isArray(obj.undo))throw Error();
+  restoreSnapshot(obj.draft||obj.saved);saved=obj.saved;savedTime=obj.savedTime;previousLog=obj.last||[];
+  if(obj.draft){dirty=true;recovered=true;changes=obj.log;historyStack=obj.undo}
+ }catch(e){writeFailed=true;conflict=!!cacheRaw}
+}
+function writeStore(commit=false){
+ if(locked||conflict)return false;
+ try{
+  if(localStorage.getItem(storageName)!==cacheRaw){conflict=true;return false}
+  const now=new Date().toLocaleString('vi-VN'),record={saved:commit?snapshot():saved,savedTime:commit?now:savedTime,draft:!commit&&dirty?snapshot():null,log:commit?[]:changes,undo:commit?[]:historyStack.slice(-8),last:commit?changes.slice(-20):previousLog};
+  let raw=JSON.stringify(record);
+  try{localStorage.setItem(storageName,raw)}catch(err){record.undo=[];raw=JSON.stringify(record);localStorage.setItem(storageName,raw)}
+  if(localStorage.getItem(storageName)!==raw){conflict=true;return false}
+  cacheRaw=raw;writeFailed=false;pendingWrite=false;
+  if(commit){saved=record.saved;savedTime=now;previousLog=record.last;changes=[];historyStack=[];dirty=false;recovered=false}
+  return true
+ }catch(e){writeFailed=true;return false}
+}
+function paintStore(){
+ $('journal').hidden=locked;if(locked)return;
+ const error=conflict?'Dữ liệu đã đổi ở tab khác hoặc không đọc được. Tải bản sao HTML trước khi mở lại.':writeFailed?'Không lưu được trên máy. Hãy tải bản sao HTML.':'';
+ const list=dirty?changes:previousLog;
+ $('journalTitle').textContent=dirty?changes.length+' thay đổi chưa lưu':savedTime?'Đã lưu trên máy · '+savedTime:'Chưa có thay đổi';
+ $('journalText').textContent=error||(dirty?(recovered?'Đã khôi phục nháp':'Đã tự lưu nháp')+' · '+(changes.at(-1)?.text||''):'Chỉ lưu trong trình duyệt này · Không đồng bộ sang máy khác');
+ $('journalText').className=error?'red':'';
+ $('activity').innerHTML=list.length?'<ol>'+list.slice().reverse().map(a=>'<li><time>'+esc(a.time)+'</time> '+esc(a.text)+'</li>').join('')+'</ol>':'';
+ $('review').hidden=!list.length;$('review').textContent=$('activity').hidden?'Xem chi tiết':'Thu gọn';
+ $('commit').disabled=!dirty||conflict;$('discard').hidden=!dirty||conflict;$('undo').disabled=!historyStack.length;
+ if(!list.length)$('activity').hidden=true
+}
+function persistChanges(){
+ if(pendingWrite&&!locked){
+ const [lastTree,,lastStyle]=JSON.parse(saved);
+ if(dirty&&changes.every(a=>/^(Dịch |Căn lại |Đặt lại khoảng cách)/.test(a.text))&&JSON.stringify([tree,styleCard])===JSON.stringify([lastTree,lastStyle])){dirty=false;historyStack=[];changes=[];recovered=false}
+ writeStore()
+ }paintStore()
+}
 function insert(rel,p){
  let f=family(sel);if(rel==='sibling'&&f.up===null)return;
- savePoint();let id=1+Math.max(...tree.flatMap(t=>[t.id,...t.members.map(m=>m.id)]));p.id=id;p.lineage=rel!=="partner";
+ savePoint('Thêm '+p.name+' · '+({child:'Con',partner:'Vợ/chồng',sibling:'Anh chị em',fill:'Điền tên'})[rel]+' · '+label(person(sel))+' · Đời '+(f.level+(rel==='child'?1:0)));let id=1+Math.max(...tree.flatMap(t=>[t.id,...t.members.map(m=>m.id)]));p.id=id;p.lineage=rel!=="partner";
  if(rel==='fill'){p.id=sel;f.members[f.members.findIndex(m=>m.id===sel)]=p}
  else if(rel==='partner')f.members.push(p);
  else tree.push({id,parentPerson:rel==='child'?sel:f.parentPerson,up:rel==='child'?f.id:f.up,level:f.level+(rel==='child'?1:0),members:[p]});
@@ -173,13 +230,13 @@ function insert(rel,p){
 }
 function removeSelected(){
  let f=family(sel);if(!person(sel).name||size(tree)<=1)return;
- savePoint();
+ savePoint("Xóa "+label(person(sel))+" · Đời "+f.level);
  for(let kid of children(f.id))if(kid.parentPerson===sel)delete kid.parentPerson;
  if(f.members.length>1){f.members=f.members.filter(p=>p.id!==sel);sel=f.members[0].id}
  else if(children(f.id).length||f.up===null)f.members=[{id:sel,name:'',sex:2,note:''}];
  else{tree=tree.filter(t=>t!==f);sel=tree.find(t=>t.id===f.up).members[0].id}
 }
-function undo(){if(historyStack.length){[tree,sel,styleCard]=JSON.parse(historyStack.pop());dirty=historyStack.length>0}}
+function undo(){if(historyStack.length){[tree,sel,styleCard]=JSON.parse(historyStack.pop());changes.pop();dirty=changes.length>0;pendingWrite=true;recovered=false}}
 function diagram(arr,pad=0){
  const {w:W,h:H}=styleCard;
  const centres={},base=arr.find(t=>t.up===null),pos={},cards=[],lines=[],child=id=>arr.filter(t=>t.up===id);
@@ -222,11 +279,12 @@ function download(arr,svg=false,kind="all",subject=null){
  if(svg){let a=diagram(arr);output='<svg xmlns="http://www.w3.org/2000/svg" width="'+a.w+'" height="'+a.h+'" viewBox="0 0 '+a.w+' '+a.h+'"><rect width="100%" height="100%" fill="#f6efdd"/><style><![CDATA['+$('typefaces').textContent+']]></style>'+a.content+'</svg>'}else output=offline(arr,kind!=="all");
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([output],{type:svg?'image/svg+xml':'text/html;charset=utf-8'}));a.download='gia-pha-'+tag+'-'+size(arr)+(svg?'.svg':'.html');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
-$('app').innerHTML=`<header><div><h1>Đinh tộc gia phả</h1><small id="summary"></small></div><div class="bar"><button id="undo">↶ Hoàn tác</button><button class="gold" id="save">Lưu toàn bộ HTML</button></div></header>
+$('app').innerHTML=`<header><div><h1>Đinh tộc gia phả</h1><small id="summary"></small></div><div class="bar"><button id="undo">↶ Hoàn tác</button><button class="gold" id="save">↓ Tải bản sao HTML</button></div></header>
 <nav><form id="find"><input type="search" id="q" placeholder="Nhập tên…" aria-label="Tên"><button class="primary">Tìm</button></form><span id="count"></span><button id="next">Tiếp →</button><select id="jump" aria-label="Chọn đời"></select><button id="first">Đầu cây</button><button id="lam">Tổ chi</button><button id="fit">Toàn cảnh</button><button id="minus" aria-label="Thu nhỏ">−</button><button id="pct" title="Trở về 100%">100%</button><button id="plus" aria-label="Phóng to">＋</button></nav>
 <div id="ghost" hidden></div><div id="filters"><select aria-label="Chế độ sắp xếp" id="sort"><option value="off">Sắp xếp: Tắt</option><option value="order" selected>Kéo ngang · Xếp anh em</option><option value="parent">Đổi cha/mẹ · Tính đời</option></select><button hidden id="clearSpacing">Đặt lại khoảng cách</button><select id="filter" aria-label="Lọc thành viên">${options(modes,'all')}</select><button id="isolate">Xem nhánh đã chọn</button><button id="reset">Hiện toàn bộ</button><span id="scopeInfo"></span><button id="visibleSave">↓ Tải phần đang xem</button></div>
+<section id="journal" hidden><div class="bar"><div id="notice" aria-live="polite"><b id="journalTitle"></b><span id="journalText"></span></div><button id="review" hidden>Xem chi tiết</button><button id="discard" hidden>Bỏ nháp</button><button id="commit" class="primary" disabled>Lưu thay đổi</button></div><div id="activity" hidden></div></section>
 <main id="m"><svg id="v" xmlns="http://www.w3.org/2000/svg"></svg></main>
-<footer><div id="who"></div><button id="custom">Kiểu ô & cỡ chữ</button><button id="add" class="primary">＋ Thêm người</button><button id="del" class="red">Xóa người</button><button id="export" class="gold">↓ Tải nhánh</button></footer>
+<footer><div id="who"></div><button id="align" title="Đưa gia đình đang chọn về trục ban đầu">Căn lại ô</button><button id="custom">Kiểu ô & cỡ chữ</button><button id="add" class="primary">＋ Thêm người</button><button id="del" class="red">Xóa người</button><button id="export" class="gold">↓ Tải nhánh</button></footer>
 <div id="status" role="status"></div><dialog id="box"></dialog>`;
 const m=$('m'),v=$('v'),box=$('box');
 function zoom(z,x=(m.scrollLeft+m.clientWidth/2)/scale,y=(m.scrollTop+m.clientHeight/2)/scale){scale=Math.max(.001,Math.min(6,z));z=scale;$('pct').textContent=(z<.1?(z*100).toFixed(1):Math.round(z*100))+'%';v.setAttribute('width',chart.w*z);v.setAttribute('height',chart.h*z);m.scrollTo(x*z-m.clientWidth/2,y*z-m.clientHeight/2)}
@@ -238,6 +296,7 @@ function select(id,center=true){
  if(center)zoom(Math.max(scale,1),...chart.pos[id])
 }
 function render(){
+ persistChanges();
  stopLift();$('sort').hidden=locked||mode!=='all'||scope!==null;
  $('clearSpacing').hidden=$('sort').hidden||sorting!=='order';if($('sort').hidden){sorting='off';$('sort').value='off';v.classList.remove('editing')}
  else{sorting=$('sort').value||'order';v.classList.toggle('editing',sorting!=='off')}
@@ -248,8 +307,8 @@ function render(){
  $('scopeInfo').textContent=title+' · '+size(view)+' người'+(view.some(t=>t.masked)?' · Chấm tròn nối qua người ẩn':'');
  $('summary').textContent=size(tree)+' người trong tệp · Đời '+root().level+' – '+Math.max(...tree.map(t=>t.level));
  $('undo').disabled=!historyStack.length;
- for(let k of ['add','del','undo','save','custom'])$(k).hidden=locked||mode!=='all'||scope!==null;
- $('status').textContent=dirty?'Đã sửa trong phiên. Chọn Hiện toàn bộ → Lưu toàn bộ HTML để giữ thay đổi.':locked?'Bản đã lọc, chỉ xem. Người bị ẩn không có trong dữ liệu tệp.':'Lăn chuột hoặc chụm hai ngón để zoom. Chọn tên rồi tải nhánh. Bộ lọc nam/nữ Đinh loại dâu, rể.';
+ for(let k of ['add','del','undo','save','custom','align'])$(k).hidden=locked||mode!=='all'||scope!==null;
+ $('status').textContent=dirty?'Kiểm tra thay đổi rồi bấm Lưu thay đổi.':locked?'Bản đã lọc, chỉ xem. Người bị ẩn không có trong dữ liệu tệp.':'Lăn chuột hoặc chụm hai ngón để zoom. Chọn tên rồi tải nhánh. Bộ lọc nam/nữ Đinh loại dâu, rể.';
  $('count').textContent='';$('lam').hidden=!visible.some(p=>p.id===0&&norm(p.name).includes('dinh quang lam'));
  for(let k of ['export','visibleSave','isolate','fit','minus','plus','pct','first','jump'])$(k).disabled=!visible.length;
  if(!visible.length){chart=null;v.innerHTML='';v.setAttribute('width',0);v.setAttribute('height',0);$('who').textContent='Không có người phù hợp. Hãy đổi bộ lọc.';return}
@@ -273,7 +332,7 @@ $('custom').onclick=()=>{
  if(JSON.stringify(draft)===JSON.stringify(styleCard))return true;
  box.close();
  dialog('Áp dụng cho tất cả '+size(tree)+' người?','<p>'+styleCard.w+' × '+styleCard.h+' px → <b>'+draft.w+' × '+draft.h+' px</b></p><p>'+esc(draft.font)+' · Cỡ tên '+draft.size+' px</p><small>Các ô và đường nối trên toàn cây sẽ được sắp xếp lại. Quan hệ, thứ tự và số đời giữ nguyên.</small>','Áp dụng cho tất cả',()=>{
- let k=scale;savePoint();styleCard={...draft};render();zoom(k,...chart.pos[sel]);$('status').textContent='Đã cập nhật toàn cây. Chọn Lưu toàn bộ HTML để giữ mẫu này hoặc Hoàn tác để trở về mẫu cũ.'
+ let k=scale;savePoint('Đổi kiểu ô toàn cây · '+draft.font+' · '+draft.w+' × '+draft.h);styleCard={...draft};render();zoom(k,...chart.pos[sel]);$('status').textContent='Chọn Lưu thay đổi để giữ mẫu hoặc Hoàn tác để trở về mẫu cũ.'
  });return false
  });
  function show(){
@@ -328,29 +387,28 @@ function changeParent(f,pid){
 }
 function orderAt(f,x,dx){
  let siblings=children(f.up),others=siblings.filter(t=>t!==f),i=slotOf(f),j=others.filter(t=>chart.centres[t.id].x<x).length;
- if(f.up===null||j===i)return {kind:'gap',delta:Math.round(dx)};
+ if(f.up===null||j===i){
+ const c=chart.centres[f.id],targets=[{x:c.home,label:'Vị trí gốc'}];
+ if(f.up!==null)targets.push({x:chart.centres[f.up].x,label:'Thẳng với cha mẹ'});
+ for(let kid of children(f.id))targets.push({x:chart.centres[kid.id].x,label:'Thẳng với con'});
+ const near=targets.sort((a,b)=>Math.abs(x-a.x)-Math.abs(x-b.x))[0];
+ if(Math.abs(near.x-x)*scale<=12)return {kind:'gap',delta:near.x-c.x,snap:near.label};
+ return {kind:'gap',delta:Math.round(dx)}
+}
  return {kind:'rank',i,j,prev:others[j-1],next:others[j]}
 }
 function applyMove(f,op){
  if(!op)return;
  const valid=op.kind==='parent'?changeParent(f,op.pid):op;
  if(!valid)return;
- savePoint();
+ savePoint((op.kind==='parent'?'Chuyển '+familyName(f)+' sang cha/mẹ '+label(person(op.pid))+' · Đời '+f.level+' → '+(f.level+op.delta):op.kind==='rank'?'Đổi thứ tự '+familyName(f)+' · '+(op.i+1)+' → '+(op.j+1):op.reset?'Căn lại '+familyName(f):'Dịch '+familyName(f)+' '+op.delta+' px'));
  if(op.kind==='gap'){
  const c=chart.centres[f.id],target=c.x+op.delta;
- let row=tree.filter(t=>t.level===f.level).sort((a,b)=>chart.centres[a.id].x-chart.centres[b.id].x);
- let k=row.indexOf(f),u=target;
- f.offset=target-c.home;
- f.priority=1+Math.max(...row.map(t=>t.priority||0));
- for(let dir of [-1,1]){
-  u=target;let prev=c;
-  for(let j=k+dir;row[j];j+=dir){
-   const t=row[j],b=chart.centres[t.id],limit=u+dir*((prev.right-prev.left+b.right-b.left)/2+18);
-   u=dir>0?Math.max(b.x,limit):Math.min(b.x,limit);
-   if(u!==b.x)t.offset=u-b.home;
-   prev=b
-  }
- }
+ if(op.reset||Math.abs(target-c.home)<0.001){
+ delete f.offset;delete f.priority;
+ if(tree.some(t=>t!==f&&t.level===f.level&&t.offset))f.priority=1+Math.max(...tree.filter(t=>t.level===f.level).map(t=>t.priority||0))
+}
+ else{f.offset=target-c.home;f.priority=1+Math.max(...tree.filter(t=>t.level===f.level).map(t=>t.priority||0))}
  }else if(op.kind==='parent'){
  const {movedIds,dst,delta}=valid;
  for(let t of tree)if(movedIds.has(t.id))t.level+=delta;
@@ -363,14 +421,20 @@ function applyMove(f,op){
  }
 }
 function message(){
- return sorting==='parent'?'Kéo ô tên của gia đình cần chuyển, thả lên đúng tên cha hoặc mẹ mới. Cả nhánh sẽ đi cùng.':sorting==='order'?'Kéo ô tên sang trái hoặc phải để chỉnh vị trí. Kéo qua tâm nhánh anh em để đổi thứ tự. Kéo nền để di chuyển.':'';
+ return sorting==='parent'?'Kéo ô tên của gia đình cần chuyển, thả lên đúng tên cha hoặc mẹ mới. Cả nhánh sẽ đi cùng.':sorting==='order'?'Kéo gần trục để tự căn thẳng. Chọn Căn lại ô để về vị trí gốc. Kéo nền để di chuyển.':'';
 }
 function redrawMove(f,op){
  let k=scale,oldX=m.scrollLeft,oldY=m.scrollTop,origin=chart.origin;
  applyMove(f,op);render();zoom(k,...chart.pos[sel]);
  if(op.kind==='gap')m.scrollTo(oldX+(chart.origin-origin)*k,oldY);
- $('status').textContent='Đã cập nhật trong phiên. Có thể hoàn tác hoặc lưu toàn bộ HTML để giữ thay đổi.'
+ $('status').textContent='Đã điều chỉnh vị trí.'+(dirty?' Chọn Lưu thay đổi để ghi lại.':' Đã khớp với bản đã lưu.')
 }
+$('align').onclick=()=>{
+ const f=family(sel),c=chart.centres[f.id];
+ if(!f.offset&&!f.priority&&c.x===c.home){$('status').textContent='Ô này đã ở vị trí gốc.';return}
+ redrawMove(f,{kind:'gap',delta:c.home-c.x,reset:true});
+ if(chart.centres[f.id].x!==chart.centres[f.id].home){$('status').textContent='Ô bên cạnh đang chiếm vị trí gốc. Chọn Đặt lại khoảng cách để căn toàn cây.'}
+};
 function reviewMove(f,op){
  if(!op){$('status').textContent='Vị trí không hợp lệ. Chưa thay đổi cây. '+message();return}
  if(op.kind==='gap'){if(op.delta)redrawMove(f,op);return}
@@ -387,7 +451,7 @@ function reviewMove(f,op){
 }
 function clearPreview(){
  for(let g of v.querySelectorAll('.drop,.lifted'))g.classList.remove('drop','lifted');
- let slot=v.querySelector('#space');if(slot)slot.remove();
+ for(let el of v.querySelectorAll('.guideLine'))el.remove();let slot=v.querySelector('#space');if(slot)slot.remove();
  for(let g of v.querySelectorAll('[data-shift]')){g.setAttribute('transform',g.dataset.shift);delete g.dataset.shift}
 }
 function preview(e){
@@ -410,6 +474,10 @@ function preview(e){
  let offset=op.kind==='gap'?op.delta:0;
  ghost.textContent=op.kind==='gap'?'Dịch ngang '+(offset>0?'+':'')+offset+' px':'Thứ tự '+(op.i+1)+' → '+(op.j+1);
  let sx=centre.x+offset;
+ if(op.snap){
+ ghost.textContent='✓ '+op.snap;
+ v.insertAdjacentHTML('beforeend','<path class="guideLine" d="M'+sx+' '+Math.max(0,centre.y-H-86)+' V'+(centre.y+H+86)+'" stroke="#147467" stroke-width="2" vector-effect="non-scaling-stroke" stroke-dasharray="6 4" pointer-events="none"/>')
+ }
  if(op.kind==='rank'){
  let a=op.prev&&chart.centres[op.prev.id],b=op.next&&chart.centres[op.next.id];
  sx=a&&b?Math.max(a.right,Math.min(b.left,x)):a?Math.max(x,a.right+W/2+16):Math.min(x,b.left-W/2-16);
@@ -436,7 +504,7 @@ function stopLift(){
  if(!lift)return;
  cancelAnimationFrame(frame);clearPreview();$('ghost').hidden=true;lift=null
 }
-$('clearSpacing').onclick=()=>{if(!tree.some(t=>t.offset))return;dialog('Đặt lại khoảng cách?','<p>Đưa toàn cây về khoảng cách mặc định. Thứ tự và quan hệ được giữ nguyên.</p>','Đặt lại',()=>{savePoint();for(let t of tree){delete t.offset;delete t.priority}render()})};
+$('clearSpacing').onclick=()=>{if(!tree.some(t=>t.offset))return;dialog('Đặt lại khoảng cách?','<p>Đưa toàn cây về khoảng cách mặc định. Thứ tự và quan hệ được giữ nguyên.</p>','Đặt lại',()=>{savePoint('Đặt lại khoảng cách toàn cây');for(let t of tree){delete t.offset;delete t.priority}render()})};
 $('sort').onchange=()=>{stopLift();sorting=$('sort').value;$('clearSpacing').hidden=sorting!=='order';v.classList.toggle('editing',sorting!=='off');$('status').textContent=message()||'Chọn ô tên để xem gia đình.';};
 window.onkeydown=e=>{if(e.key==='Escape'&&lift){stopLift();pts.clear();moved=true}};
 window.onblur=()=>{stopLift();pts.clear()};
@@ -454,7 +522,17 @@ window.onpointermove=e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,e);
 window.onpointerup=window.onpointercancel=e=>{pts.delete(e.pointerId);if(lift){let d=lift;if(d.active&&e.type==='pointerup')preview(e);stopLift();if(e.type==='pointerup'){if(d.active)reviewMove(d.f,d.op);else select(d.id,false)}}if(pts.size)anchor()};
 v.onclick=e=>{let g=e.target.closest('[data-p]');if(g&&!moved)select(+g.dataset.p,scale<.6)};
 v.onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset.p)select(+e.target.dataset.p)};
-window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
+$('review').onclick=()=>{$('activity').hidden=!$('activity').hidden;paintStore()};
+$('commit').onclick=()=>{if(dirty&&writeStore(true)){$('activity').hidden=true;$('status').textContent='Đã lưu vào trình duyệt này. Tải bản sao HTML để dự phòng.'}paintStore()};
+$('discard').onclick=()=>dialog('Bỏ toàn bộ bản nháp?','<p>Khôi phục cây về lần lưu gần nhất trên trình duyệt này. Các thay đổi chưa lưu sẽ bị bỏ.</p>','Bỏ bản nháp',()=>{
+ const temp=snapshot(),logs=changes,steps=historyStack;
+ restoreSnapshot(saved);dirty=false;historyStack=[];changes=[];
+ if(!writeStore()){restoreSnapshot(temp);dirty=true;historyStack=steps;changes=logs;paintStore();return}
+ recovered=false;mode='all';scope=null;$('activity').hidden=true;render()
+});
+window.onstorage=e=>{if((e.key===storageName||e.key===null)&&!locked&&e.newValue!==cacheRaw){conflict=true;paintStore()}};
+startStore();
+window.onbeforeunload=e=>{if(dirty&&(writeFailed||pendingWrite||conflict)){e.preventDefault();e.returnValue=''}};
 render()
 if(document.fonts)Promise.all(['700 42px "Cormorant Garamond"','700 20px "Playfair Display"','400 14px "EB Garamond"'].map(font=>document.fonts.load(font,'Đinh tộc gia phả'))).then(()=>{if(!lift&&chart){chart=diagram(view,Math.ceil((m.clientWidth||0)/Math.max(scale,0.1)));v.innerHTML=chart.content;select(sel,false)}}).catch(()=>{$('status').textContent='Không tải được phông nhúng. Trình duyệt đang dùng phông dự phòng.'})
 </script></body></html>
