@@ -180,14 +180,30 @@ function removeSelected(){
  else{tree=tree.filter(t=>t!==f);sel=tree.find(t=>t.id===f.up).members[0].id}
 }
 function undo(){if(historyStack.length){[tree,sel,styleCard]=JSON.parse(historyStack.pop());dirty=historyStack.length>0}}
-function diagram(arr){
+function diagram(arr,pad=0){
  const {w:W,h:H}=styleCard;
  const centres={},base=arr.find(t=>t.up===null),pos={},cards=[],lines=[],child=id=>arr.filter(t=>t.up===id);
- function plan(t){let kids=child(t.id).map(plan),own=t.members.length*(W+20)-20,span=kids.reduce((x,k)=>x+k.w,0);return{t,kids,own,span,w:Math.max(own+44,span)+Math.abs(t.offset||0)}}
- const top=plan(base);
- function draw({t,kids,own,span,w},left){
- let x=left+w/2+(t.offset||0)/2,y=46+(t.level-base.level)*(H+76),j=x-span/2;
- centres[t.id]={x,y:y+H/2,left:x-own/2,right:x+own/2};
+ function plan(t){let kids=child(t.id).map(plan),own=t.members.length*(W+20)-20,span=kids.reduce((x,k)=>x+k.w,0);return{t,kids,own,span,w:Math.max(own+44,span)}}
+ const top=plan(base),rows=new Map();
+ function place(u,left){
+  u.home=left+u.w/2;u.cx=u.home+(u.t.offset||0);
+  if(!rows.has(u.t.level))rows.set(u.t.level,[]);
+  rows.get(u.t.level).push(u);let j=u.home-u.span/2;
+  for(let k of u.kids){place(k,j);j+=k.w}
+ }
+ place(top,0);
+ let minX=0,maxX=top.w;
+ for(const row of rows.values()){
+  let pivot=0;for(let i=1;i<row.length;i++)if((row[i].t.priority||0)>(row[pivot].t.priority||0))pivot=i;
+  for(let i=pivot+1;i<row.length;i++){let a=row[i-1],b=row[i];b.cx=Math.max(b.cx,a.cx+(a.own+b.own)/2+18)}
+  for(let i=pivot-1;i>=0;i--){let a=row[i],b=row[i+1];a.cx=Math.min(a.cx,b.cx-(a.own+b.own)/2-18)}
+  minX=Math.min(minX,row[0].cx-row[0].own/2-22);maxX=Math.max(maxX,row.at(-1).cx+row.at(-1).own/2+22)
+ }
+
+ const origin=pad-minX;
+ function draw({t,kids,own,span,w,home,cx},left){
+ let x=cx+origin,y=46+(t.level-base.level)*(H+76),j=x-span/2;
+ centres[t.id]={x,home:home+origin,y:y+H/2,left:x-own/2,right:x+own/2};
  if(kids.length){let xs=kids.map(k=>{let r=draw(k,j);j+=k.w;return r});lines.push('<path d="M'+x+' '+(y+H)+' V'+(y+H+38)+' H'+xs[0]+' H'+xs.at(-1)+xs.map(a=>' M'+a+' '+(y+H+38)+' v38').join('')+'" stroke="#977036" fill="none" stroke-width="2"/>')}
  if(t.masked){lines.push('<path d="M'+x+' '+y+' v'+H+'" stroke="#977036" stroke-width="2" stroke-dasharray="5 4"/><circle cx="'+x+'" cy="'+(y+H/2)+'" r="5" fill="#977036"/><text x="'+(x+12)+'" y="'+(y+H/2+4)+'" font-size="12" fill="#596a61" font-family="Arial">Đời '+t.level+'</text>');return x}
  if(t.members.length>1)lines.push('<path d="M'+(x-own/2+W/2)+' '+(y+H/2)+' h'+(own-W)+'" stroke="#977036" stroke-width="2.6"/>');
@@ -195,7 +211,7 @@ function diagram(arr){
  let l=x-own/2+i*(W+20);pos[p.id]=[l+W/2,y+H/2];cards.push(memberCard(p,t.level,styleCard,l,y))
  });return x}
  draw(top,0);let h=(Math.max(...arr.map(t=>t.level))-base.level)*(H+76)+H+90;
- return {w:top.w,h,pos,centres,content:lines.join('')+cards.join('')}
+ return {w:maxX-minX+2*pad,origin,h,pos,centres,content:lines.join('')+cards.join('')}
 }
 function offline(arr,filtered=false){
  let clean=JSON.stringify(arr.map(t=>({...t,parentPerson:arr.find(a=>a.id===t.up)?.members.some(p=>p.id===t.parentPerson&&!p.hidden)?t.parentPerson:undefined}))).replaceAll('<','\\u003c');
@@ -208,7 +224,7 @@ function download(arr,svg=false,kind="all",subject=null){
 }
 $('app').innerHTML=`<header><div><h1>Đinh tộc gia phả</h1><small id="summary"></small></div><div class="bar"><button id="undo">↶ Hoàn tác</button><button class="gold" id="save">Lưu toàn bộ HTML</button></div></header>
 <nav><form id="find"><input type="search" id="q" placeholder="Nhập tên…" aria-label="Tên"><button class="primary">Tìm</button></form><span id="count"></span><button id="next">Tiếp →</button><select id="jump" aria-label="Chọn đời"></select><button id="first">Đầu cây</button><button id="lam">Tổ chi</button><button id="fit">Toàn cảnh</button><button id="minus" aria-label="Thu nhỏ">−</button><button id="pct" title="Trở về 100%">100%</button><button id="plus" aria-label="Phóng to">＋</button></nav>
-<div id="ghost" hidden></div><div id="filters"><select aria-label="Chế độ sắp xếp" id="sort"><option value="off">Sắp xếp: Tắt</option><option value="order">Kéo ngang · Xếp anh em</option><option value="parent">Đổi cha/mẹ · Tính đời</option></select><button hidden id="clearSpacing">Đặt lại khoảng cách</button><select id="filter" aria-label="Lọc thành viên">${options(modes,'all')}</select><button id="isolate">Xem nhánh đã chọn</button><button id="reset">Hiện toàn bộ</button><span id="scopeInfo"></span><button id="visibleSave">↓ Tải phần đang xem</button></div>
+<div id="ghost" hidden></div><div id="filters"><select aria-label="Chế độ sắp xếp" id="sort"><option value="off">Sắp xếp: Tắt</option><option value="order" selected>Kéo ngang · Xếp anh em</option><option value="parent">Đổi cha/mẹ · Tính đời</option></select><button hidden id="clearSpacing">Đặt lại khoảng cách</button><select id="filter" aria-label="Lọc thành viên">${options(modes,'all')}</select><button id="isolate">Xem nhánh đã chọn</button><button id="reset">Hiện toàn bộ</button><span id="scopeInfo"></span><button id="visibleSave">↓ Tải phần đang xem</button></div>
 <main id="m"><svg id="v" xmlns="http://www.w3.org/2000/svg"></svg></main>
 <footer><div id="who"></div><button id="custom">Kiểu ô & cỡ chữ</button><button id="add" class="primary">＋ Thêm người</button><button id="del" class="red">Xóa người</button><button id="export" class="gold">↓ Tải nhánh</button></footer>
 <div id="status" role="status"></div><dialog id="box"></dialog>`;
@@ -224,6 +240,7 @@ function select(id,center=true){
 function render(){
  stopLift();$('sort').hidden=locked||mode!=='all'||scope!==null;
  $('clearSpacing').hidden=$('sort').hidden||sorting!=='order';if($('sort').hidden){sorting='off';$('sort').value='off';v.classList.remove('editing')}
+ else{sorting=$('sort').value||'order';v.classList.toggle('editing',sorting!=='off')}
 
  if(scope!==null&&!tree.some(t=>t.id===scope))scope=null;
  view=filterTree(current(),mode);visible=viewPeople(view);$('filter').value=mode;
@@ -236,7 +253,7 @@ function render(){
  $('count').textContent='';$('lam').hidden=!visible.some(p=>p.id===0&&norm(p.name).includes('dinh quang lam'));
  for(let k of ['export','visibleSave','isolate','fit','minus','plus','pct','first','jump'])$(k).disabled=!visible.length;
  if(!visible.length){chart=null;v.innerHTML='';v.setAttribute('width',0);v.setAttribute('height',0);$('who').textContent='Không có người phù hợp. Hãy đổi bộ lọc.';return}
- chart=diagram(view);v.setAttribute('viewBox','0 0 '+chart.w+' '+chart.h);v.innerHTML=chart.content;
+ chart=diagram(view,Math.ceil((m.clientWidth||0)/Math.max(scale,0.1)));v.setAttribute('viewBox','0 0 '+chart.w+' '+chart.h);v.innerHTML=chart.content;
  let levels=[...new Set(view.filter(t=>!t.masked).map(t=>t.level))].sort((a,b)=>a-b);
  $('jump').innerHTML=levels.map(x=>'<option value="'+x+'">Đời '+x+'</option>').join('');
  if(!visible.some(p=>p.id===sel))sel=view.filter(t=>!t.masked).sort((a,b)=>a.level-b.level)[0].members[0].id;
@@ -300,7 +317,7 @@ $('jump').onchange=()=>{let j=+$('jump').value,f=family(sel);while(f.level>j)f=t
 function search(next){let q=norm($('q').value),a=visible.filter(p=>q&&norm(p.name).includes(q)),j=next&&a.length?(a.findIndex(p=>p.id===sel)+1)%a.length:0;$('count').textContent=a.length?(j+1)+'/'+a.length:'Không thấy';if(a.length)select(a[j].id)}
 $('find').onsubmit=e=>{e.preventDefault();search(false)};$('next').onclick=()=>search(true);
 let moved=false,pts=new Map(),start;
-let sorting='off',lift=null,frame=0;
+let sorting='order',lift=null,frame=0;
 const famBy=id=>tree.find(t=>t.id===id),familyName=t=>label(t.members[0]),slotOf=t=>children(t.up).indexOf(t);
 function changeParent(f,pid){
  const dst=family(pid),movedIds=new Set(branch(f.id).map(t=>t.id));
@@ -311,7 +328,7 @@ function changeParent(f,pid){
 }
 function orderAt(f,x,dx){
  let siblings=children(f.up),others=siblings.filter(t=>t!==f),i=slotOf(f),j=others.filter(t=>chart.centres[t.id].x<x).length;
- if(j===i)return {kind:'gap',delta:Math.round(dx)};
+ if(f.up===null||j===i)return {kind:'gap',delta:Math.round(dx)};
  return {kind:'rank',i,j,prev:others[j-1],next:others[j]}
 }
 function applyMove(f,op){
@@ -320,8 +337,20 @@ function applyMove(f,op){
  if(!valid)return;
  savePoint();
  if(op.kind==='gap'){
- let gap=Math.max(-3000,Math.min(3000,(f.offset||0)+op.delta));
- f.offset=gap
+ const c=chart.centres[f.id],target=c.x+op.delta;
+ let row=tree.filter(t=>t.level===f.level).sort((a,b)=>chart.centres[a.id].x-chart.centres[b.id].x);
+ let k=row.indexOf(f),u=target;
+ f.offset=target-c.home;
+ f.priority=1+Math.max(...row.map(t=>t.priority||0));
+ for(let dir of [-1,1]){
+  u=target;let prev=c;
+  for(let j=k+dir;row[j];j+=dir){
+   const t=row[j],b=chart.centres[t.id],limit=u+dir*((prev.right-prev.left+b.right-b.left)/2+18);
+   u=dir>0?Math.max(b.x,limit):Math.min(b.x,limit);
+   if(u!==b.x)t.offset=u-b.home;
+   prev=b
+  }
+ }
  }else if(op.kind==='parent'){
  const {movedIds,dst,delta}=valid;
  for(let t of tree)if(movedIds.has(t.id))t.level+=delta;
@@ -334,10 +363,12 @@ function applyMove(f,op){
  }
 }
 function message(){
- return sorting==='parent'?'Kéo ô tên của gia đình cần chuyển, thả lên đúng tên cha hoặc mẹ mới. Cả nhánh sẽ đi cùng.':sorting==='order'?'Kéo ngang để giãn hoặc thu khoảng cách. Kéo qua tâm nhánh anh em để đổi thứ tự. Kéo nền để di chuyển.':'';
+ return sorting==='parent'?'Kéo ô tên của gia đình cần chuyển, thả lên đúng tên cha hoặc mẹ mới. Cả nhánh sẽ đi cùng.':sorting==='order'?'Kéo ô tên sang trái hoặc phải để chỉnh vị trí. Kéo qua tâm nhánh anh em để đổi thứ tự. Kéo nền để di chuyển.':'';
 }
 function redrawMove(f,op){
- let k=scale;applyMove(f,op);render();zoom(k,...chart.pos[sel]);
+ let k=scale,oldX=m.scrollLeft,oldY=m.scrollTop,origin=chart.origin;
+ applyMove(f,op);render();zoom(k,...chart.pos[sel]);
+ if(op.kind==='gap')m.scrollTo(oldX+(chart.origin-origin)*k,oldY);
  $('status').textContent='Đã cập nhật trong phiên. Có thể hoàn tác hoặc lưu toàn bộ HTML để giữ thay đổi.'
 }
 function reviewMove(f,op){
@@ -375,8 +406,8 @@ function preview(e){
  }
  let centre=chart.centres[d.f.id],dx=x-d.x;
  if(Math.abs(y-centre.y)>H/2+37){ghost.textContent='Đổi đời bằng chế độ Đổi cha/mẹ';return}
- let op=d.op=orderAt(d.f,x,dx);
- let offset=op.kind==='gap'?Math.max(-3000,Math.min(3000,(d.f.offset||0)+op.delta))-(d.f.offset||0):0;
+ let op=d.op=orderAt(d.f,centre.x+dx,dx);
+ let offset=op.kind==='gap'?op.delta:0;
  ghost.textContent=op.kind==='gap'?'Dịch ngang '+(offset>0?'+':'')+offset+' px':'Thứ tự '+(op.i+1)+' → '+(op.j+1);
  let sx=centre.x+offset;
  if(op.kind==='rank'){
@@ -384,13 +415,14 @@ function preview(e){
  sx=a&&b?Math.max(a.right,Math.min(b.left,x)):a?Math.max(x,a.right+W/2+16):Math.min(x,b.left-W/2-16);
  }
  sx=Math.max(W/2+3,Math.min(chart.w-W/2-3,sx));
- for(let t of children(d.f.up)){
+ for(let t of tree.filter(t=>t.level===d.f.level)){
  let c=chart.centres[t.id],shift=0;
- if(t===d.f){for(let p of t.members)v.querySelector('[data-p="'+p.id+'"]').classList.add('lifted');continue}
- shift=c.x<sx?Math.min(0,sx-W/2-14-c.right):Math.max(0,sx+W/2+14-c.left);
+ if(t===d.f){for(let p of t.members){let g=v.querySelector('[data-p="'+p.id+'"]');if(op.kind==='gap'){g.dataset.shift=g.getAttribute('transform');g.setAttribute('transform','translate('+offset+',0) '+g.dataset.shift)}else g.classList.add('lifted')}continue}
+ const half=op.kind==='gap'?(centre.right-centre.left)/2:W/2;
+ shift=(op.kind==='gap'?c.x<centre.x:c.x<sx)?Math.min(0,sx-half-18-c.right):Math.max(0,sx+half+18-c.left);
  if(shift)for(let p of t.members){let g=v.querySelector('[data-p="'+p.id+'"]');g.dataset.shift=g.getAttribute('transform');g.setAttribute('transform','translate('+shift+',0) '+g.dataset.shift)}
  }
- v.insertAdjacentHTML('beforeend','<rect id="space" x="'+(sx-W/2)+'" y="'+(centre.y-H/2)+'" width="'+W+'" height="'+H+'" rx="9" fill="#d7efd9" fill-opacity=".74" stroke="#206747" stroke-width="3" stroke-dasharray="8 5" pointer-events="none"/>')
+ if(op.kind==='rank')v.insertAdjacentHTML('beforeend','<rect id="space" x="'+(sx-W/2)+'" y="'+(centre.y-H/2)+'" width="'+W+'" height="'+H+'" rx="9" fill="#d7efd9" fill-opacity=".74" stroke="#206747" stroke-width="3" stroke-dasharray="8 5" pointer-events="none"/>')
 }
 function edgePan(){
  if(!lift||!lift.active)return;
@@ -404,7 +436,7 @@ function stopLift(){
  if(!lift)return;
  cancelAnimationFrame(frame);clearPreview();$('ghost').hidden=true;lift=null
 }
-$('clearSpacing').onclick=()=>{if(!tree.some(t=>t.offset))return;dialog('Đặt lại khoảng cách?','<p>Đưa toàn cây về khoảng cách mặc định. Thứ tự và quan hệ được giữ nguyên.</p>','Đặt lại',()=>{savePoint();for(let t of tree)delete t.offset;render()})};
+$('clearSpacing').onclick=()=>{if(!tree.some(t=>t.offset))return;dialog('Đặt lại khoảng cách?','<p>Đưa toàn cây về khoảng cách mặc định. Thứ tự và quan hệ được giữ nguyên.</p>','Đặt lại',()=>{savePoint();for(let t of tree){delete t.offset;delete t.priority}render()})};
 $('sort').onchange=()=>{stopLift();sorting=$('sort').value;$('clearSpacing').hidden=sorting!=='order';v.classList.toggle('editing',sorting!=='off');$('status').textContent=message()||'Chọn ô tên để xem gia đình.';};
 window.onkeydown=e=>{if(e.key==='Escape'&&lift){stopLift();pts.clear();moved=true}};
 window.onblur=()=>{stopLift();pts.clear()};
@@ -414,7 +446,7 @@ function anchor(){let p=point();start={...p,z:scale,x0:(m.scrollLeft+p.x)/scale,
 function at(z,x0,y0,x,y){zoom(z);m.scrollTo(x0*scale-x,y0*scale-y)}
 m.onwheel=e=>{if(!chart||e.shiftKey||lift)return;e.preventDefault();let r=m.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;at(scale*Math.exp(-Math.max(-200,Math.min(200,e.deltaY*(e.deltaMode?16:1)))*.002),(m.scrollLeft+x)/scale,(m.scrollTop+y)/scale,x,y)};
 m.onpointerdown=e=>{if(!chart||e.button!==0)return;if(!pts.size)moved=false;pts.set(e.pointerId,e);if(pts.size>1){moved=true;stopLift()}else if(sorting!=='off'){
- let g=e.target.closest('[data-p]');if(g){let id=+g.dataset.p,f=family(id);if(f.up!==null){
+ let g=e.target.closest('[data-p]');if(g){let id=+g.dataset.p,f=family(id);if(f.up!==null||sorting==='order'){
  lift={id,f,x:(e.clientX-m.getBoundingClientRect().left+m.scrollLeft)/scale,active:false};m.setPointerCapture(e.pointerId)
  }else $('status').textContent='Đây là gốc cây. Chọn một nhánh bên dưới để di chuyển.'}
  }anchor()};
@@ -424,5 +456,5 @@ v.onclick=e=>{let g=e.target.closest('[data-p]');if(g&&!moved)select(+g.dataset.
 v.onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset.p)select(+e.target.dataset.p)};
 window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
 render()
-if(document.fonts)Promise.all(['700 42px "Cormorant Garamond"','700 20px "Playfair Display"','400 14px "EB Garamond"'].map(font=>document.fonts.load(font,'Đinh tộc gia phả'))).then(()=>{if(!lift&&chart){chart=diagram(view);v.innerHTML=chart.content;select(sel,false)}}).catch(()=>{$('status').textContent='Không tải được phông nhúng. Trình duyệt đang dùng phông dự phòng.'})
+if(document.fonts)Promise.all(['700 42px "Cormorant Garamond"','700 20px "Playfair Display"','400 14px "EB Garamond"'].map(font=>document.fonts.load(font,'Đinh tộc gia phả'))).then(()=>{if(!lift&&chart){chart=diagram(view,Math.ceil((m.clientWidth||0)/Math.max(scale,0.1)));v.innerHTML=chart.content;select(sel,false)}}).catch(()=>{$('status').textContent='Không tải được phông nhúng. Trình duyệt đang dùng phông dự phòng.'})
 </script></body></html>
