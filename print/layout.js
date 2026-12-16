@@ -19,10 +19,10 @@ const PressLayout=(()=>{
  const roles=['title','name','info'];
  for(const k of roles){choices[k+'Face']=Object.keys(faces);choices[k+'Weight']=[500,600,700]}
  function defaults(data){
- const [a,id]=data.state;
+ const [a,id,style={size:20}]=data.state;
  return {format:'pdf',preset:'A0',width:1189,height:841,portrait:false,margin:20,bleed:0,layout:'fit',overlap:10,minPt:10,ppi:300,foldRibbon:false,
  theme:'Cổ truyền',bg:'#fcf8ed',ink:'#742822',edge:'#96723f',inner:'#ceb88d',line:2,frame:'double',ornament:true,paper:true,
- title:'GIA PHẢ',subtitle:'Dòng họ Đinh',titleSize:42,nameSize:20,infoSize:14,titleFace:'C',nameFace:'P',infoFace:'E',titleWeight:600,nameWeight:600,infoWeight:500,
+ title:'GIA PHẢ',subtitle:'Dòng họ Đinh',titleSize:42,nameSize:style.size,infoSize:typeFor(style,'note').px,titleFace:'C',nameFace:'P',infoFace:'E',titleWeight:600,nameWeight:600,infoWeight:500,
  names:true,levels:true,years:true,date:true,photo:false,bio:false,mark:false,outline:false,footer:'',scope:'all',root:a.find(t=>t.members.some(p=>p.id===id)).id,from:Math.min(...a.map(t=>t.level)),to:Math.max(...a.map(t=>t.level)),group:[]}
  }
  function validate(c){

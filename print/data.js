@@ -11,9 +11,18 @@ const PressData=(()=>{
  check(Array.isArray(state)&&state.length===3);
  const [a,selected,st]=state;
  check(Array.isArray(a)&&a.length>0&&a.length<=5000&&a.filter(t=>t.up===null).length===1,'Cần đúng một gốc và tối đa 5.000 gia đình');
- keys(st,'w h font size types lines ribbon');
+ keys(st,'w h font size types lines ribbon views');
+ const point=v=>Array.isArray(v)&&v.length===2&&v.every(n=>num(n,-2e6,2e6));
+ if(st.views!==undefined){
+ check(st.views&&Object.getPrototypeOf(st.views)===Object.prototype);
+ for(const [key,moves] of Object.entries(st.views)){
+ check(/^[hv]:(all|men|women|line|hideM|hideF):(all|\d+)$/.test(key)&&moves&&Object.getPrototypeOf(moves)===Object.prototype,'Sai phạm vi căn vị trí');
+ for(const [key,xy] of Object.entries(moves))check(id(+key)&&String(+key)===key&&point(xy),'Sai vị trí đã căn')
+ }
+ }
  if(st.ribbon!==undefined){
- keys(st.ribbon,'active shifts');
+ keys(st.ribbon,'active shifts anchor');
+ if(st.ribbon.anchor!==undefined)check(point(st.ribbon.anchor),'Sai điểm neo dải ngang');
  const {active,shifts}=st.ribbon;
  check(typeof active==='boolean'&&shifts&&Object.getPrototypeOf(shifts)===Object.prototype&&Object.keys(shifts).length<=5000,'Sai cấu hình dải ngang');
  for(const [key,point] of Object.entries(shifts)){
