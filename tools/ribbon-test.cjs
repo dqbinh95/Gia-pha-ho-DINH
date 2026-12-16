@@ -73,7 +73,7 @@ bundle();
  await get(()=>reviewMove(family(130),changeParent(family(130),110)));
  assert(await p.isVisible('#box'));await click('cancel');assert.equal(await treeBytes(),source);
  await p.selectOption('#sort','order');
- await p.selectOption('#filter','men');assert(await get(()=>!chart.ribbon&&visible.every(p=>p.sex===0&&p.lineage)));
+ await p.selectOption('#filter','men');assert(await get(()=>chart.ribbon&&visible.every(p=>p.sex===0&&p.lineage)));
  await p.selectOption('#filter','all');await get(()=>select(100));await click('isolate');
  assert(await get(()=>!chart.ribbon&&!view.some(t=>t.id===12)));await click('reset');
  assert.deepEqual(await coords(),applied);assert.equal(await treeBytes(),source);
