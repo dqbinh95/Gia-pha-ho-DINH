@@ -19,10 +19,10 @@ const PressLayout=(()=>{
  const roles=['title','name','info'];
  for(const k of roles){choices[k+'Face']=Object.keys(faces);choices[k+'Weight']=[500,600,700]}
  function defaults(data){
- const [a,id]=data.state;
+ const [a,id,style={size:20}]=data.state;
  return {format:'pdf',preset:'A0',width:1189,height:841,portrait:false,margin:20,bleed:0,layout:'fit',overlap:10,minPt:10,ppi:300,foldRibbon:false,
  theme:'Cổ truyền',bg:'#fcf8ed',ink:'#742822',edge:'#96723f',inner:'#ceb88d',line:2,frame:'double',ornament:true,paper:true,
- title:'GIA PHẢ',subtitle:'Dòng họ Đinh',titleSize:42,nameSize:20,infoSize:14,titleFace:'C',nameFace:'P',infoFace:'E',titleWeight:600,nameWeight:600,infoWeight:500,
+ title:'GIA PHẢ',subtitle:'Dòng họ Đinh',titleSize:42,nameSize:style.size,infoSize:typeFor(style,'note').px,titleFace:'C',nameFace:'P',infoFace:'E',titleWeight:600,nameWeight:600,infoWeight:500,
  names:true,levels:true,years:true,date:true,photo:false,bio:false,mark:false,outline:false,footer:'',scope:'all',root:a.find(t=>t.members.some(p=>p.id===id)).id,from:Math.min(...a.map(t=>t.level)),to:Math.max(...a.map(t=>t.level)),group:[]}
  }
  function validate(c){
@@ -84,7 +84,7 @@ const PressLayout=(()=>{
  }
  }
  function years(p){
- if(p.birth||p.death)return p.death?[p.birth||'?',p.death].join(' – '):'Sinh '+p.birth;
+ if(p.birth||p.death)return memberDetails(p).years;
  const m=p.note.match(/^\s*(?:sinh(?: năm)?\s*:?\s*)?(\d{4})(?:\s*[-–—]\s*(\d{4}))?\s*$/i);
  return m?m.slice(1).filter(Boolean).join(' – '):''
  }
@@ -157,7 +157,7 @@ const PressLayout=(()=>{
  }
  const rawName=compact?ribbonName(p):label(p);
  const name=sensitive(rawName)?'Đã ẩn thông tin':rawName,info=[c.levels?'Đời '+t.level:'',c.years?years(p):''].filter(Boolean).join('  ·  ');
- if(compact&&c.names&&rawName===p.note.trim())warnings.add('Dùng ghi chú làm tên hiển thị · '+who+' · kiểm tra trước khi chia sẻ.');
+ if(compact&&c.names&&rawName===memberDetails(p).note)warnings.add('Dùng ghi chú làm tên hiển thị · '+who+' · kiểm tra trước khi chia sẻ.');
  if(!p.name)warnings.add('Ô chưa có tên '+who);
  if(c.names&&sensitive(rawName))warnings.add('Ẩn tên có thông tin riêng tư '+who);
  if(c.bio&&sensitive(p.bio||''))warnings.add('Kiểm tra thông tin riêng tư '+who);
