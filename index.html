@@ -815,9 +815,9 @@ render()
 if(document.fonts)Promise.all(['400 20px "Playfair Display"','400 20px "Cormorant Garamond"','700 42px "Cormorant Garamond"','700 20px "Playfair Display"','400 14px "EB Garamond"'].map(font=>document.fonts.load(font,'Đinh tộc gia phả'))).then(()=>{if(!lift&&chart){chart=diagram(view,Math.ceil((m.clientWidth||0)/Math.max(scale,0.1)),printView||locked||mode!=='all'||scope!==null);v.innerHTML=chart.content;select(sel,false,false)}}).catch(()=>{$('status').textContent='Không tải được phông nhúng. Trình duyệt đang dùng phông dự phòng.'})
 
 function openBranchLink(){
- const name=new Map([['#nhanh-tam','ĐINH QUANG TÂM'],['#nhanh-ban','ĐINH QUANG BAN']]).get(location.hash);
- if(!name||locked||!chart)return;
- const member=view.filter(t=>!t.masked&&t.level===10).flatMap(t=>t.members).find(p=>p.name?.trim().normalize().toUpperCase()===name);
+ const target=new Map([['#nhanh-tam',11],['#nhanh-ban',172]]).get(location.hash);
+ if(!target||locked||!chart)return;
+ const member=view.find(t=>!t.masked&&t.id===target)?.members[0];
  if(member){focusMode='none';select(member.id)}
 }
 if(typeof location!=='undefined'&&window.addEventListener){
