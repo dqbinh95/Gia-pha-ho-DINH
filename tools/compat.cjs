@@ -18,6 +18,7 @@ fixture[0].offset=-15;fixture[1].offset=57;fixture[1].priority=2;fixture[5].offs
  await p.goto(url);await p.evaluate(()=>document.fonts.ready);
  if(i===2){
  assert(await p.locator('#publish').isHidden());assert(await p.locator('#edit').isHidden());
+ assert(await p.locator('#editMember').isHidden());
  assert(await p.evaluate(()=>{try{PressData.pack({},{});return false}catch{return true}}));
  }else{
  results.push(await p.evaluate(()=>diagram(tree,0,false).pos));
