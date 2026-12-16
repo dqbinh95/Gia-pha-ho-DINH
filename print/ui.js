@@ -9,7 +9,8 @@
  function openStudio(){
  const savedRaw=saved,draftRaw=snapshot(),date=new Date(),stamp=date.toLocaleDateString('vi-VN');
  const raw={saved:savedRaw,draft:draftRaw};
- let source='saved',data,sheet,config,page=0,z=1,working=false;
+ const changedBand=dirty&&JSON.stringify(styleCard.ribbon)!==JSON.stringify(JSON.parse(savedRaw)[2].ribbon);
+ let source=changedBand?'draft':'saved',data,sheet,config,page=0,z=1,working=false;
  const capture=()=>{
  data=D.capture(raw[source],source==='draft'?printView:!savedTime&&!!$('seed').getAttribute('data-balanced'));
  const next=P.defaults(data);
@@ -56,7 +57,10 @@
  for(const k of ['from','to'])show(k,config.scope==='levels');
  for(const k of ['width','height'])show(k,config.preset==='custom');
  show('ppi',config.format==='png');show('overlap',config.layout==='tile');
- const band=data.state[2].ribbon?.active&&!data.balanced&&config.scope==='all';
+ let band=false;
+ if(data.state[2].ribbon?.active){
+  try{band=D.limit(data,config).a.some(t=>t.level<=8)}catch{/* The preview reports invalid ranges and empty groups. */}
+ }
  show('foldRibbon',band&&config.format!=='json');
  $('sourceNote').textContent=source==='draft'?'Nháp · không ghi vào lịch sử xuất bản.':(savedTime||'Bản gốc')+(dirty?' · Chưa gồm thay đổi đang sửa.':'');
  if(band)$('sourceNote').textContent+=' · Xếp ngang 8 đời đầu';
@@ -164,6 +168,7 @@
  const port=$('viewport');let pan;
  port.onpointerdown=e=>{port.setPointerCapture(e.pointerId);pan=[e.clientX+port.scrollLeft,e.clientY+port.scrollTop]};
  port.onpointermove=e=>{if(pan&&port.hasPointerCapture(e.pointerId))port.scrollTo(pan[0]-e.clientX,pan[1]-e.clientY)};
+ $('prSource').value=source;
  window.addEventListener('resize',draw);
  dlg.showModal();refresh();list().catch(()=>status('Không đọc được lịch sử trên máy.'))
  }

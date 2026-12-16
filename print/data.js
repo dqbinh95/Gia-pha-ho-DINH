@@ -21,7 +21,8 @@ const PressData=(()=>{
  }
  }
  if(st.ribbon!==undefined){
- keys(st.ribbon,'active shifts anchor');
+ keys(st.ribbon,'active shifts anchor size');
+ if(st.ribbon.size!==undefined)check(['compact','normal','large'].includes(st.ribbon.size),'Sai cỡ ô ngang');
  if(st.ribbon.anchor!==undefined)check(point(st.ribbon.anchor),'Sai điểm neo dải ngang');
  const {active,shifts}=st.ribbon;
  check(typeof active==='boolean'&&shifts&&Object.getPrototypeOf(shifts)===Object.prototype&&Object.keys(shifts).length<=5000,'Sai cấu hình dải ngang');
@@ -62,7 +63,7 @@ const PressData=(()=>{
  function capture(raw,balanced=false){
  const state=validate(JSON.parse(raw)),[a,,st]=state;
  const vertical=geometry(a,st,balanced);
- const band=!balanced&&ribbonPlan(a,st,vertical);
+ const band=ribbonPlan(a,st,vertical,false,balanced?st.views?.['h:all:all']:{});
  return freeze({state,balanced,positions:band?.positions||vertical})
  }
  function limit(data,c){
@@ -86,8 +87,14 @@ const PressData=(()=>{
  check(local()&&raw.length<=16000000,'Tệp quá lớn hoặc thiếu quyền');
  const obj=JSON.parse(raw);
  check(obj.schema==='dinh-tree/1'&&typeof obj.data?.balanced==='boolean','Sai phiên bản JSON');
- const data=capture(JSON.stringify(obj.data.state),obj.data.balanced);
- check(JSON.stringify(data.positions)===JSON.stringify(obj.data.positions),'Tọa độ không khớp');
+ let data=capture(JSON.stringify(obj.data.state),obj.data.balanced);
+ const matches=()=>JSON.stringify(data.positions)===JSON.stringify(obj.data.positions);
+ // Old ribbon backups predate the size selector and used compact boxes.
+ const band=obj.data.state[2].ribbon;
+ if(!matches()&&band?.active&&band.size===undefined){
+  band.size='compact';data=capture(JSON.stringify(obj.data.state),obj.data.balanced)
+ }
+ check(matches(),'Tọa độ không khớp');
  obj.config.foldRibbon??=false;
  PressLayout.validate(obj.config);
  return {data,config:obj.config}

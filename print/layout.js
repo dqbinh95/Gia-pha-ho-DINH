@@ -93,13 +93,13 @@ const PressLayout=(()=>{
  validate(c);
  try{await (loadingFonts??=loadPressFonts())}catch{loadingFonts=null;throw Error('Không đọc được bộ phông. Hãy mở bản đầy đủ trong trình duyệt mới.')}
  const {a,above,below}=PressData.limit(data,c),[all,,st]=data.state;
- const horizontal=st.ribbon?.active&&!data.balanced;
- const band=horizontal&&c.scope==='all'?ribbonPlan(all,st,geometry(all,st),c.foldRibbon):null;
+ const horizontal=st.ribbon?.active&&a.some(t=>t.level<=8);
+ const band=horizontal?ribbonPlan(all,st,geometry(all,st,data.balanced),c.foldRibbon,data.balanced?st.views?.['h:all:all']:{}):null;
  const colors=band?branchColors(all,all,st):null;
  const branchInk=t=>colors&&t.level>=(st.lines?.start??lineDefaults.start)?colors.get(t.id):c.edge;
  const pics=await photos(a,c.photo),warnings=new Set(),used=new Set(),text=typesetter(c,warnings,used);
  const blocks=[],links=[],members=[],edges=[],cuts=[],lines=[],notes=[];
- const pos=band?.positions||(horizontal?geometry(all,st):data.positions),by=new Map(a.map(t=>[t.id,t])),parents=new Set(a.map(t=>t.up));
+ const pos=band?.positions||data.positions,by=new Map(a.map(t=>[t.id,t])),parents=new Set(a.map(t=>t.up));
  let xmin=Infinity,ymin=Infinity,xmax=-Infinity,ymax=-Infinity,minName=Infinity,minText=Infinity;
  const bounds=(x,y)=>{xmin=Math.min(x,xmin);xmax=Math.max(x,xmax);ymin=Math.min(y,ymin);ymax=Math.max(y,ymax)};
  const emit=(...args)=>{const run=text(...args);minText=Math.min(minText,run.px);if(args[1]==='name')minName=Math.min(minName,run.px);return run.html};
@@ -138,6 +138,11 @@ const PressLayout=(()=>{
  }
  }
  for(const [set,dir] of [[above,-1],[below,1]])if(set.has(t.id)){
+ if(compact&&(dir<0||t.level<8)){
+ const sx=cx+dir*own/2,ex=sx+dir*14;
+ links.push(path('M'+sx+' '+cy+' H'+ex+' M'+(ex-dir*5)+' '+(cy-5)+' L'+ex+' '+cy+' L'+(ex-dir*5)+' '+(cy+5),c.edge,c.line));
+ bounds(ex,cy);cuts.push(t.id);continue
+ }
  const sy=cy+dir*H/2,ey=sy+dir*20;
  links.push(path('M'+cx+' '+sy+' V'+ey+' M'+(cx-5)+' '+(ey-dir*5)+' L'+cx+' '+ey+' L'+(cx+5)+' '+(ey-dir*5),c.edge,c.line));
  bounds(cx,ey);cuts.push(t.id)
@@ -166,6 +171,7 @@ const PressLayout=(()=>{
  if(info)runs.push([info,'info',c.infoSize]);
  if(c.names)for(const line of compact?ribbonRows(name):[name])runs.push([line,'name',c.nameSize]);
  if(c.bio&&p.bio)runs.push([p.bio,'info',c.infoSize]);
+ if(compact)for(const run of runs)run[2]=Math.min(100,run[2]*ribbonFontScale(st));
  const heights=runs.map(r=>r[2]*1.65),sum=heights.reduce((a,b)=>a+b,0),fit=Math.min(1,(H-26)/sum);
  let top=cy-sum*fit/2;
  for(const [j,[str,key,sz]] of runs.entries()){

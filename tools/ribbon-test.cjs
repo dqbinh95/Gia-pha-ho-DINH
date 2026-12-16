@@ -75,7 +75,7 @@ bundle();
  await p.selectOption('#sort','order');
  await p.selectOption('#filter','men');assert(await get(()=>chart.ribbon&&visible.every(p=>p.sex===0&&p.lineage)));
  await p.selectOption('#filter','all');await get(()=>select(100));await click('isolate');
- assert(await get(()=>!chart.ribbon&&!view.some(t=>t.id===12)));await click('reset');
+ assert(await get(()=>chart.ribbon&&!view.some(t=>t.id===12)));await click('reset');
  assert.deepEqual(await coords(),applied);assert.equal(await treeBytes(),source);
  console.log('C. Vertical restoration, mode round-trip, parent confirmation, filter and branch boundaries OK');
  const savedWithShifts=await get(()=>{const data=PressData.capture(saved);return PressData.pack(data,PressLayout.defaults(data))});
