@@ -20,7 +20,7 @@ const PressLayout=(()=>{
  for(const k of roles){choices[k+'Face']=Object.keys(faces);choices[k+'Weight']=[500,600,700]}
  function defaults(data){
  const [a,id]=data.state;
- return {format:'pdf',preset:'A0',width:1189,height:841,portrait:false,margin:20,bleed:0,layout:'fit',overlap:10,minPt:10,ppi:300,
+ return {format:'pdf',preset:'A0',width:1189,height:841,portrait:false,margin:20,bleed:0,layout:'fit',overlap:10,minPt:10,ppi:300,foldRibbon:false,
  theme:'Cổ truyền',bg:'#fcf8ed',ink:'#742822',edge:'#96723f',inner:'#ceb88d',line:2,frame:'double',ornament:true,paper:true,
  title:'GIA PHẢ',subtitle:'Dòng họ Đinh',titleSize:42,nameSize:20,infoSize:14,titleFace:'C',nameFace:'P',infoFace:'E',titleWeight:600,nameWeight:600,infoWeight:500,
  names:true,levels:true,years:true,date:true,photo:false,bio:false,mark:false,outline:false,footer:'',scope:'all',root:a.find(t=>t.members.some(p=>p.id===id)).id,from:Math.min(...a.map(t=>t.level)),to:Math.max(...a.map(t=>t.level)),group:[]}
@@ -92,10 +92,14 @@ const PressLayout=(()=>{
  async function build(data,c,stamp){
  validate(c);
  try{await (loadingFonts??=loadPressFonts())}catch{loadingFonts=null;throw Error('Không đọc được bộ phông. Hãy mở bản đầy đủ trong trình duyệt mới.')}
- const {a,above,below}=PressData.limit(data,c),[,,st]=data.state,{w:W,h:H}=st;
+ const {a,above,below}=PressData.limit(data,c),[all,,st]=data.state;
+ const horizontal=st.ribbon?.active&&!data.balanced;
+ const band=horizontal&&c.scope==='all'?ribbonPlan(all,st,geometry(all,st),c.foldRibbon):null;
+ const colors=band?branchColors(all,all,st):null;
+ const branchInk=t=>colors&&t.level>=(st.lines?.start??lineDefaults.start)?colors.get(t.id):c.edge;
  const pics=await photos(a,c.photo),warnings=new Set(),used=new Set(),text=typesetter(c,warnings,used);
  const blocks=[],links=[],members=[],edges=[],cuts=[],lines=[],notes=[];
- const pos=data.positions,by=new Map(a.map(t=>[t.id,t])),parents=new Set(a.map(t=>t.up));
+ const pos=band?.positions||(horizontal?geometry(all,st):data.positions),by=new Map(a.map(t=>[t.id,t])),parents=new Set(a.map(t=>t.up));
  let xmin=Infinity,ymin=Infinity,xmax=-Infinity,ymax=-Infinity,minName=Infinity,minText=Infinity;
  const bounds=(x,y)=>{xmin=Math.min(x,xmin);xmax=Math.max(x,xmax);ymin=Math.min(y,ymin);ymax=Math.max(y,ymax)};
  const emit=(...args)=>{const run=text(...args);minText=Math.min(minText,run.px);if(args[1]==='name')minName=Math.min(minName,run.px);return run.html};
@@ -106,20 +110,32 @@ const PressLayout=(()=>{
  if(!c.paper&&c.theme==='Trang nghiêm')warnings.add('Nên đổi màu chữ tối trên giấy trắng.');
  if(c.format==='json')warnings.add('JSON chứa toàn bộ dữ liệu riêng tư, kể cả ghi chú và ảnh.');
  if([c.title,c.subtitle,c.footer].some(sensitive))warnings.add('Kiểm tra thông tin riêng tư ở tiêu đề hoặc chân trang.');
- const connect=(x,y,u,v,id)=>{
+ const connect=(x,y,u,v,t)=>{
  const mid=(y+v)/2;
- links.push(path('M'+x+' '+y+' V'+mid+' H'+u+' V'+v,c.edge,c.line));
+ const id=t.id;
+ links.push(path('M'+x+' '+y+' V'+mid+' H'+u+' V'+v,branchInk(t),c.line));
  lines.push([x,y,x,mid,id],[x,mid,u,mid,id],[u,mid,u,v,id])
  };
  for(const t of a){
+ const compact=!!band&&t.level<=8;
+ const {w:W,h:H}=band?.boxes[t.id]||st;
  const [cx,cy]=pos[t.id],y=cy-H/2,own=t.members.length*(W+20)-20;
- if(t.members.length%2===0){
+ if(!compact&&t.members.length%2===0){
  if(by.has(t.up)||above.has(t.id))links.push(path('M'+cx+' '+y+' V'+cy,c.edge,c.line));
  if(parents.has(t.id)||below.has(t.id))links.push(path('M'+cx+' '+cy+' V'+(cy+H/2),c.edge,c.line))
  }
  if(by.has(t.up)){
- const [px,py]=pos[t.up];connect(px,py+H/2,cx,y,t.id);edges.push([t.up,t.id,t.parentPerson]);
+ const route=band?.routes[t.id];
+ edges.push([t.up,t.id,t.parentPerson]);
+ if(route){
+ links.push(path(ribbonLink(route),branchInk(t),c.line));
+ route.forEach(([x,y],i)=>{
+ bounds(x,y);if(i)lines.push([...route[i-1],x,y,t.id])
+ })
+ }else{
+ const [px,py]=pos[t.up];connect(px,py+H/2,cx,y,t);
  if(py+H/2>=y)warnings.add('Con không nằm dưới cha mẹ · #'+t.id)
+ }
  }
  for(const [set,dir] of [[above,-1],[below,1]])if(set.has(t.id)){
  const sy=cy+dir*H/2,ey=sy+dir*20;
@@ -131,7 +147,7 @@ const PressLayout=(()=>{
  bounds(x,y);bounds(x+W,y+H);
  members.push({id:p.id,x,y,w:W,h:H,family:t.id});
  if(i)links.push(path('M'+(x-20)+' '+cy+' H'+x,c.edge,c.line));
- let s=rect(x,y,W,H,bg,c.frame==='none'?'none':c.edge,2);
+ let s=rect(x,y,W,H,bg,c.frame==='none'?'none':branchInk(t),2);
  if(c.frame==='double')s+=rect(x+6,y+6,W-12,H-12,'none',c.inner,1);
  const photo=pics.get(p.id),pw=photo?Math.min(W*.25,H*.55):0,tx=mid+(pw?pw/2+3:0),tw=W-32-(pw?pw+6:0);
  if(photo){
@@ -139,14 +155,16 @@ const PressLayout=(()=>{
  s+='<image x="'+(x+13+(pw-w)/2)+'" y="'+(cy-h/2)+'" width="'+w+'" height="'+h+'" href="'+photo.src+'"/>';
  notes.push([p.id,k])
  }
- const name=sensitive(label(p))?'Đã ẩn thông tin':label(p),info=[c.levels?'Đời '+t.level:'',c.years?years(p):''].filter(Boolean).join('  ·  ');
+ const rawName=compact?ribbonName(p):label(p);
+ const name=sensitive(rawName)?'Đã ẩn thông tin':rawName,info=[c.levels?'Đời '+t.level:'',c.years?years(p):''].filter(Boolean).join('  ·  ');
+ if(compact&&c.names&&rawName===p.note.trim())warnings.add('Dùng ghi chú làm tên hiển thị · '+who+' · kiểm tra trước khi chia sẻ.');
  if(!p.name)warnings.add('Ô chưa có tên '+who);
- if(c.names&&sensitive(label(p)))warnings.add('Ẩn tên có thông tin riêng tư '+who);
+ if(c.names&&sensitive(rawName))warnings.add('Ẩn tên có thông tin riêng tư '+who);
  if(c.bio&&sensitive(p.bio||''))warnings.add('Kiểm tra thông tin riêng tư '+who);
  if(c.years&&!years(p)&&/\d{4}/.test(p.note))warnings.add('Chưa xác định năm từ ghi chú '+who);
  const runs=[];
  if(info)runs.push([info,'info',c.infoSize]);
- if(c.names)runs.push([name,'name',c.nameSize]);
+ if(c.names)for(const line of compact?ribbonRows(name):[name])runs.push([line,'name',c.nameSize]);
  if(c.bio&&p.bio)runs.push([p.bio,'info',c.infoSize]);
  const heights=runs.map(r=>r[2]*1.65),sum=heights.reduce((a,b)=>a+b,0),fit=Math.min(1,(H-26)/sum);
  let top=cy-sum*fit/2;
@@ -162,14 +180,14 @@ const PressLayout=(()=>{
  // Sweep by left edge for collisions. Test the three segments of each parent link.
  const sorted=[...members].sort((a,b)=>a.x-b.x);
  for(const [i,b] of sorted.entries()){
- for(let j=i+1;j<sorted.length&&sorted[j].x<b.x+W;j++){
- const d=sorted[j];check(Math.abs(b.y-d.y)>=H,'Chồng khung #'+b.id+' và #'+d.id)
+ for(let j=i+1;j<sorted.length&&sorted[j].x<b.x+b.w;j++){
+ const d=sorted[j];check(b.y+b.h<=d.y||d.y+d.h<=b.y,'Chồng khung #'+b.id+' và #'+d.id)
  }}
  for(const [x,y,u,v,id] of lines){
  const l=Math.min(x,u),r=Math.max(x,u),t=Math.min(y,v),b=Math.max(y,v);
  for(const box of sorted){
  if(box.x>=r)break;
- if(box.x+W>l&&box.y<b&&box.y+H>t)warnings.add('Đường nối gia đình #'+id+' cắt ô #'+box.id)
+ if(box.x+box.w>l&&box.y<b&&box.y+box.h>t)warnings.add('Đường nối gia đình #'+id+' cắt ô #'+box.id)
  }}
  const width=Math.max(500,xmax-xmin+64),factor=Math.max(1,Math.min(6,width/1500)),head=(c.titleSize*1.65+70)*factor;
  const height=ymax-ymin+head+44+52*factor;

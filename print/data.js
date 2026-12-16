@@ -11,7 +11,15 @@ const PressData=(()=>{
  check(Array.isArray(state)&&state.length===3);
  const [a,selected,st]=state;
  check(Array.isArray(a)&&a.length>0&&a.length<=5000&&a.filter(t=>t.up===null).length===1,'Cần đúng một gốc và tối đa 5.000 gia đình');
- keys(st,'w h font size types lines');
+ keys(st,'w h font size types lines ribbon');
+ if(st.ribbon!==undefined){
+ keys(st.ribbon,'active shifts');
+ const {active,shifts}=st.ribbon;
+ check(typeof active==='boolean'&&shifts&&Object.getPrototypeOf(shifts)===Object.prototype&&Object.keys(shifts).length<=5000,'Sai cấu hình dải ngang');
+ for(const [key,point] of Object.entries(shifts)){
+ check(id(+key)&&String(+key)===key&&Array.isArray(point)&&point.length===2&&num(point[0],-20,20)&&num(point[1],-24,24),'Sai tọa độ dải ngang')
+ }
+ }
  check(num(st.w,120,700)&&num(st.h,80,600)&&num(st.size,6,100)&&Object.hasOwn(fonts,st.font),'Sai kiểu ô');
  if(st.types){
  keys(st.types,'level role name note');
@@ -44,7 +52,9 @@ const PressData=(()=>{
  function freeze(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x)}return x}
  function capture(raw,balanced=false){
  const state=validate(JSON.parse(raw)),[a,,st]=state;
- return freeze({state,balanced,positions:geometry(a,st,balanced)})
+ const vertical=geometry(a,st,balanced);
+ const band=!balanced&&ribbonPlan(a,st,vertical);
+ return freeze({state,balanced,positions:band?.positions||vertical})
  }
  function limit(data,c){
  const [all]=data.state,by=new Map(all.map(t=>[t.id,t])),ids=new Set(c.group);
@@ -69,6 +79,7 @@ const PressData=(()=>{
  check(obj.schema==='dinh-tree/1'&&typeof obj.data?.balanced==='boolean','Sai phiên bản JSON');
  const data=capture(JSON.stringify(obj.data.state),obj.data.balanced);
  check(JSON.stringify(data.positions)===JSON.stringify(obj.data.positions),'Tọa độ không khớp');
+ obj.config.foldRibbon??=false;
  PressLayout.validate(obj.config);
  return {data,config:obj.config}
  }

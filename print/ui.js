@@ -33,7 +33,7 @@
  '<div class="workspace"><div class="settings">'+
  section('Nguồn và phạm vi',duo('<label>Nguồn<select id="prSource"><option value="saved">Bản đã lưu</option><option value="draft">Bản nháp</option></select></label>',field('format','Định dạng',formats))+
  field('scope','Phạm vi',{all:'Toàn bộ gia phả',path:'Chi · gồm đường tổ tiên',branch:'Nhánh · gồm con cháu',levels:'Khoảng số đời',group:'Vùng đã chọn · '+picked.size+' gia đình'})+field('root','Gia đình gốc',branches())+
- duo(field('from','Từ đời'),field('to','Đến đời'))+'<small id="sourceNote"></small>','open')+
+ duo(field('from','Từ đời'),field('to','Đến đời'))+field('foldRibbon','In đời 1–8 thành hai hàng')+'<small id="sourceNote"></small>','open')+
  section('Giấy và tỷ lệ',duo(field('preset','Khổ xén',{...labels(Object.keys(P.papers)),custom:'Tùy chỉnh'}),field('layout','Bố cục',{fit:'Vừa trang',actual:'Giữ 1:1',tile:'Chia trang'}))+
  duo(field('width','Rộng (mm)'),field('height','Cao (mm)'))+
  duo(field('margin','Lề an toàn (mm)',null,'list="marginChoices"'),field('bleed','Tràn lề (mm)',labels(P.choices.bleed)))+
@@ -56,7 +56,11 @@
  for(const k of ['from','to'])show(k,config.scope==='levels');
  for(const k of ['width','height'])show(k,config.preset==='custom');
  show('ppi',config.format==='png');show('overlap',config.layout==='tile');
+ const band=data.state[2].ribbon?.active&&!data.balanced&&config.scope==='all';
+ show('foldRibbon',band&&config.format!=='json');
  $('sourceNote').textContent=source==='draft'?'Nháp · không ghi vào lịch sử xuất bản.':(savedTime||'Bản gốc')+(dirty?' · Chưa gồm thay đổi đang sửa.':'');
+ if(band)$('sourceNote').textContent+=' · Xếp ngang 8 đời đầu';
+ else if(source==='saved'&&styleCard.ribbon?.active&&dirty)$('sourceNote').textContent+=' · Chọn Bản nháp để xem bố cục vừa áp dụng.';
  $('output').textContent='Tải '+formats[config.format]+(source==='draft'?' · nháp':'');
  }
  const zoomBy=val=>{
@@ -138,7 +142,7 @@
  });
  const key=storageName+':print';
  $('saveConfig').onclick=run(()=>{P.validate(config);localStorage.setItem(key,JSON.stringify(config));status('Đã lưu cấu hình riêng')});
- $('getConfig').onclick=run(()=>{const c=JSON.parse(localStorage.getItem(key));P.validate(c);config=c;sync()});
+ $('getConfig').onclick=run(()=>{const c=JSON.parse(localStorage.getItem(key));if(c)c.foldRibbon??=false;P.validate(c);config=c;sync()});
  $('reloadFile').onclick=run(async()=>{
  const v=await D.archive('get',$('history').value);
  if(v.backup){E.download(new Blob([D.pack(v.data,v.config)],{type:'application/json'}),'sao-luu.json');return}
