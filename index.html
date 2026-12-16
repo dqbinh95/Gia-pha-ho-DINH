@@ -165,25 +165,47 @@ function typeFor(st,k){
  const main=k==='name',s=st.types?.[k]||{};
  return {face:main?st.font:s.face||'EB Garamond',px:main?st.size:s.px||14,bold:s.bold??main,italic:!!s.italic,color:s.color||(main?'#812b22':k==='note'?'#594329':'#634624')}
 }
+// Older files put the years in a separate note segment. Reading it must not rewrite the tree.
+function memberDetails(p){
+ const raw=(p.note||'').trim();
+ const legacy=raw.match(/(?:^|\s*·\s*)(?:sinh(?: năm)?\s*:?\s*)?([1-9]\d{3})(?:\s*[-–—]\s*([1-9]\d{3}))?$/i);
+ const birth=p.birth||Number(legacy?.[1])||undefined,death=p.death||Number(legacy?.[2])||undefined;
+ const note=legacy?raw.slice(0,legacy.index).trim():raw;
+ const years=birth&&death?birth+' – '+death:birth?'Sinh '+birth:death?'Mất '+death:'';
+ return {birth,death,note,years}
+}
+const cardFace=f=>f.face+', '+(['Segoe UI','Arial'].includes(f.face)?'Arial,sans-serif':'Georgia,serif');
+function cardWidth(t,f){
+ if(!ruler&&document.createElement)ruler=document.createElement('canvas').getContext('2d');
+ if(!ruler)return t.length*f.px*.62;
+ ruler.font=(f.italic?'italic ':'')+(f.bold?700:400)+' '+f.px+'px "'+f.face+'", '+cardFace(f).split(',').slice(1).join(',');
+ return ruler.measureText(t).width+2
+}
+function fitNote(t,f,limit){
+ if(cardWidth(t,f)<=limit)return t;
+ const chars=Array.from(t);
+ let lo=0,hi=chars.length;
+ while(hi-lo>1){
+  const mid=Math.floor((lo+hi)/2);
+  if(cardWidth(chars.slice(0,mid).join('')+'…',f)<=limit)lo=mid;else hi=mid
+ }
+ return chars.slice(0,lo).join('')+'…'
+}
 function memberCard(p,level,st,l=0,y=0){
  const {w,h}=st,mid=w/2;
  let raw=label(p).trim(),chief=/^TỔ CHI:/i.test(raw),nm=raw.replace(/^TỔ CHI:\s*/i,'');
  if(nm===nm.toLocaleUpperCase('vi'))nm=nm.toLocaleLowerCase('vi').replace(/(^|[\s-])\p{L}/gu,a=>a.toLocaleUpperCase('vi'));
- let note=p.note;const split=nm.match(/^(.+?)\s*:\s*Hiệu\s*:?\s*(.+)$/i);if(split){nm=split[1];note=['Hiệu: '+split[2],note].filter(Boolean).join(' · ')}
+ let {note,years}=memberDetails(p);const split=nm.match(/^(.+?)\s*:\s*Hiệu\s*:?\s*(.+)$/i);if(split){nm=split[1];note=['Hiệu: '+split[2],note].filter(Boolean).join(' · ')}
  const A=typeFor(st,'level'),B=typeFor(st,'role'),N=typeFor(st,'name'),D=typeFor(st,'note');
- const face=f=>f.face+', '+(['Segoe UI','Arial'].includes(f.face)?'Arial,sans-serif':'Georgia,serif');
- function width(t,f){
- if(!ruler&&document.createElement)ruler=document.createElement('canvas').getContext('2d');
- if(!ruler)return t.length*f.px*.62;
- ruler.font=(f.italic?'italic ':'')+(f.bold?700:400)+' '+f.px+'px "'+f.face+'", '+face(f).split(',').slice(1).join(',');return ruler.measureText(t).width+2
- }
+ const face=cardFace,width=cardWidth;
  function wrap(t,f){
  let words=t.split(/\s+/);if(words.length<2||width(t,f)<=w-36)return [t];
  let best=Infinity,a;
  for(let j=1;j<words.length;j++){let lines=[words.slice(0,j).join(' '),words.slice(j).join(' ')],val=Math.max(...lines.map(t=>width(t,f)));if(val<best){best=val;a=lines}}
  return a
  }
- const names=wrap(nm,N),notes=note?wrap(note,D):[],a='Đời '+level,b=(chief?'Tổ chi · ':level===1?'Thủy tổ · ':'')+['Nam','Nữ','Chưa rõ'][p.sex];
+ const names=wrap(nm,N),notes=years?[years]:[],a='Đời '+level,b=(chief?'Tổ chi · ':level===1?'Thủy tổ · ':'')+['Nam','Nữ','Chưa rõ'][p.sex];
+ if(note)notes.push(...wrap(fitNote(note,D,2*(w-36)),D));
  const head=Math.min(1,(w-46)/(width(a,A)+width(b,B))),sep=Math.ceil(18+1.28*Math.max(A.px,B.px)*head);
  const span=(names.length*N.px+notes.length*D.px)*1.29,fit=Math.min(1,(h-sep-22)/span);
  let cursor=sep+(h-sep-6-span*fit-(notes.length?6:0))/2;
@@ -192,7 +214,7 @@ function memberCard(p,level,st,l=0,y=0){
  }
  function rows(lines,f){let k=Math.min(fit,...lines.map(t=>(w-36)/width(t,f)));return lines.map(t=>{let cy=cursor+.645*f.px*fit+.32*f.px*k;cursor+=1.29*f.px*fit;return txt(t,f,mid,cy,'middle',k)}).join('')}
  let body=rows(names,N);cursor+=6;body+=rows(notes,D);
- return '<g data-p="'+p.id+'" tabindex="0" role="button" transform="translate('+l+','+y+')"><title>'+esc(raw+' '+p.note)+'</title><rect width="'+w+'" height="'+h+'" fill="#fffaed" stroke="#977036" stroke-width="2"/><path d="M6 6 H'+(w-6)+' V'+(h-6)+' H6 Z" fill="none" stroke="#aa8449" stroke-width="1"/><path d="M17 '+sep+' H'+(mid-7)+' M'+(mid+7)+' '+sep+' H'+(w-17)+'" stroke="#bf9c62" fill="none" stroke-width=".9"/><path d="M'+mid+' '+(sep-4)+' l4 4 -4 4 -4 -4 Z" fill="#967033"/>'+txt(a,A,17,sep-10,'start',head)+txt(b,B,w-17,sep-10,'end',head)+body+'</g>'
+ return '<g data-p="'+p.id+'" tabindex="0" role="button" transform="translate('+l+','+y+')"><title>'+esc([raw,years,memberDetails(p).note].filter(Boolean).join(' · '))+'</title><rect width="'+w+'" height="'+h+'" fill="#fffaed" stroke="#977036" stroke-width="2"/><path d="M6 6 H'+(w-6)+' V'+(h-6)+' H6 Z" fill="none" stroke="#aa8449" stroke-width="1"/><path d="M17 '+sep+' H'+(mid-7)+' M'+(mid+7)+' '+sep+' H'+(w-17)+'" stroke="#bf9c62" fill="none" stroke-width=".9"/><path d="M'+mid+' '+(sep-4)+' l4 4 -4 4 -4 -4 Z" fill="#967033"/>'+txt(a,A,17,sep-10,'start',head)+txt(b,B,w-17,sep-10,'end',head)+body+'</g>'
 }
 const storageName='dinh:tree:local:v1'+(typeof location!=='undefined'&&location.protocol==='file:'?':file:'+location.pathname+':'+Array.from($('seed').textContent).reduce((n,c)=>Math.imul(n^c.charCodeAt(0),16777619)>>>0,2166136261):'');
 let saved=null,savedTime='',changes=[],cacheRaw=null,conflict=false,writeFailed=false,recovered=false,pendingWrite=false,previousLog=[];
@@ -321,7 +343,7 @@ function toMono(body){
 let ribbonPreview=null;
 function ribbonName(p){
  const name=p.name.trim().replace(/^ĐỜI THỨ\s+\d+$/iu,'');
- return name||p.note.trim()||'Chưa rõ thông tin'
+ return name||memberDetails(p).note||'Chưa rõ thông tin'
 }
 function ribbonRows(name){
  const words=name.trim().split(/\s+/);
@@ -390,13 +412,20 @@ function ribbonLink(points,origin=0,originY=0){
 }
 function ribbonCard(p,t,l,y,w,h){
  const name=ribbonName(p),rows=ribbonRows(name);
+ const info=memberDetails(p),note=info.note===name?'':info.note;
+ const header=['Đời '+t.level,info.years].filter(Boolean).join(' · ');
  const mid=w/2;
  let text='';
  for(const [i,line] of rows.entries()){
  const px=Math.min(18,(w-26)/Math.max(1,line.length*.65));
- text+='<text x="'+mid+'" y="'+(rows.length===1?75:63+i*24)+'" font-size="'+px+'" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="700" fill="#742822">'+esc(line)+'</text>'
+ const baseline=note?(rows.length===1?65:54+i*21):(rows.length===1?75:63+i*24);
+ text+='<text x="'+mid+'" y="'+baseline+'" font-size="'+px+'" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="700" fill="#742822">'+esc(line)+'</text>'
  }
- return '<g data-family="'+t.id+'" data-p="'+p.id+'" role="button" tabindex="0" transform="translate('+l+','+y+')"><title>'+esc([name,p.note!==name?p.note:''].filter(Boolean).join(' · '))+'</title><rect width="'+w+'" height="'+h+'" fill="#fff9ea" stroke="#96723f" stroke-width="2"/><rect x="5" y="5" width="'+(w-10)+'" height="'+(h-10)+'" fill="none" stroke="#ceb88d"/><path d="M18 36 H'+(w-18)+'" fill="none" stroke="#ceb88d"/><text x="'+mid+'" y="28" text-anchor="middle" font-size="16" font-family="EB Garamond,Georgia,serif" fill="#604820">Đời '+t.level+'</text>'+text+'</g>'
+ if(note){
+  const short=fitNote(note,{face:'EB Garamond',px:14},w-26);
+  text+='<text x="'+mid+'" y="96" text-anchor="middle" font-size="14" font-family="EB Garamond,Georgia,serif" fill="#594329">'+esc(short)+'</text>'
+ }
+ return '<g data-family="'+t.id+'" data-p="'+p.id+'" role="button" tabindex="0" transform="translate('+l+','+y+')"><title>'+esc([name,info.years,note].filter(Boolean).join(' · '))+'</title><rect width="'+w+'" height="'+h+'" fill="#fff9ea" stroke="#96723f" stroke-width="2"/><rect x="5" y="5" width="'+(w-10)+'" height="'+(h-10)+'" fill="none" stroke="#ceb88d"/><path d="M18 36 H'+(w-18)+'" fill="none" stroke="#ceb88d"/><text x="'+mid+'" y="28" text-anchor="middle" font-size="16" font-family="EB Garamond,Georgia,serif" fill="#604820">'+esc(header)+'</text>'+text+'</g>'
 }
 function fullRibbon(arr){
  return !!styleCard.ribbon?.active&&!locked&&arr.length===tree.length&&arr.every(t=>!t.masked&&t.members.length===famBy(t.id)?.members.length)
@@ -784,7 +813,8 @@ $('linksStyle').onclick=()=>{
 function select(id,center=true,activate=true){
  sel=id;let f=family(id),p=person(id),up=view.find(t=>t.id===f.up&&!t.masked);
  v.querySelector('.chosen')?.classList.remove('chosen');v.querySelector('[data-p="'+id+'"]').classList.add('chosen');
- $('jump').value=f.level;$('who').innerHTML='<strong>'+esc(label(p))+' · Đời '+f.level+'</strong><div>'+esc([p.note,up?'Đời trên: '+label(up.members.find(a=>a.id===f.parentPerson)||up.members[0]):'',view.filter(t=>t.up===f.id&&!t.masked).length+' con đang hiện'].filter(Boolean).join(' · '))+'</div>';
+ const {years,note}=memberDetails(p);
+ $('jump').value=f.level;$('who').innerHTML='<strong>'+esc(label(p))+' · Đời '+f.level+'</strong><div>'+esc([years,note,up?'Đời trên: '+label(up.members.find(a=>a.id===f.parentPerson)||up.members[0]):'',view.filter(t=>t.up===f.id&&!t.masked).length+' con đang hiện'].filter(Boolean).join(' · '))+'</div>';
  $('editMember').title='Sửa thông tin của '+label(p)+' · Đời '+f.level;
  $('del').disabled=!p.name||size(tree)<=1;$('add').textContent=p.name?'＋ Thêm người':'Điền người';
  if(center)zoom(Math.max(scale,1),...chart.pos[id]);
@@ -1111,10 +1141,13 @@ $('position').onclick=()=>{
 };
 $('editMember').onclick=$('edit').onclick=()=>{
  if(locked||mode!=='all'||scope!==null||ribbonPreview||!visible.some(p=>p.id===sel))return;
- const p=person(sel);let photo=p.photo,busy=false;
- dialog('Sửa thành viên','<label>Họ và tên<input id="edName" required maxlength="180" value="'+esc(p.name)+'"></label><label>Giới tính<select id="edSex">'+options(['Nam','Nữ','Chưa rõ'],String(p.sex))+'</select></label><div class="editGrid">'+['birth','death'].map((k,i)=>'<label>Năm '+(i?'mất':'sinh')+'<input id="'+k+'" type="number" min="1" max="9999" value="'+(p[k]||'')+'"></label>').join('')+'</div><label>Ghi chú riêng<input id="edNote" maxlength="1000" value="'+esc(p.note)+'"></label><label>Tiểu sử dùng khi in<input id="edBio" maxlength="300" value="'+esc(p.bio||'')+'"></label><label>Chân dung (JPEG hoặc PNG)<input type="file" id="edPhoto" accept="image/jpeg,image/png"></label><small id="photoHint">'+(photo?'Đã có ảnh':'Chưa có ảnh')+'</small><button type="button" id="removePhoto">Bỏ ảnh</button>','Cập nhật',()=>{
+ const p=person(sel),info=memberDetails(p);let photo=p.photo,busy=false;
+ dialog('Sửa thành viên','<label>Họ và tên<input id="edName" required maxlength="180" value="'+esc(p.name)+'"></label><label>Giới tính<select id="edSex">'+options(['Nam','Nữ','Chưa rõ'],String(p.sex))+'</select></label><div class="editGrid">'+['birth','death'].map((k,i)=>'<label>Năm '+(i?'mất':'sinh')+'<input id="'+k+'" type="number" min="1" max="9999" value="'+(info[k]||'')+'"></label>').join('')+'</div><label>Ghi chú riêng<input id="edNote" maxlength="1000" value="'+esc(info.note)+'"></label><label>Tiểu sử dùng khi in<input id="edBio" maxlength="300" value="'+esc(p.bio||'')+'"></label><label>Chân dung (JPEG hoặc PNG)<input type="file" id="edPhoto" accept="image/jpeg,image/png"></label><small id="photoHint">'+(photo?'Đã có ảnh':'Chưa có ảnh')+'</small><button type="button" id="removePhoto">Bỏ ảnh</button>','Cập nhật',()=>{
  if(busy||!$('edName').value.trim())return false;
- savePoint('Sửa thông tin '+label(p));Object.assign(p,{name:$('edName').value.trim(),sex:+$('edSex').value,note:$('edNote').value.trim(),birth:+$('birth').value||undefined,death:+$('death').value||undefined,bio:$('edBio').value.trim(),photo});render()
+ const birth=+$('birth').value||undefined,death=+$('death').value||undefined,note=$('edNote').value.trim();
+ savePoint('Sửa thông tin '+label(p));
+ if(birth!==info.birth||death!==info.death||note!==info.note)Object.assign(p,{birth,death,note});
+ Object.assign(p,{name:$('edName').value.trim(),sex:+$('edSex').value,bio:$('edBio').value.trim(),photo});render()
  });
  $('removePhoto').onclick=()=>{if(!busy){photo=undefined;$('photoHint').textContent='Đã bỏ ảnh'}};
  $('edPhoto').onchange=async e=>{

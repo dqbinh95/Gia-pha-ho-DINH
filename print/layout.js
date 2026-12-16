@@ -84,7 +84,7 @@ const PressLayout=(()=>{
  }
  }
  function years(p){
- if(p.birth||p.death)return p.death?[p.birth||'?',p.death].join(' – '):'Sinh '+p.birth;
+ if(p.birth||p.death)return memberDetails(p).years;
  const m=p.note.match(/^\s*(?:sinh(?: năm)?\s*:?\s*)?(\d{4})(?:\s*[-–—]\s*(\d{4}))?\s*$/i);
  return m?m.slice(1).filter(Boolean).join(' – '):''
  }
@@ -157,7 +157,7 @@ const PressLayout=(()=>{
  }
  const rawName=compact?ribbonName(p):label(p);
  const name=sensitive(rawName)?'Đã ẩn thông tin':rawName,info=[c.levels?'Đời '+t.level:'',c.years?years(p):''].filter(Boolean).join('  ·  ');
- if(compact&&c.names&&rawName===p.note.trim())warnings.add('Dùng ghi chú làm tên hiển thị · '+who+' · kiểm tra trước khi chia sẻ.');
+ if(compact&&c.names&&rawName===memberDetails(p).note)warnings.add('Dùng ghi chú làm tên hiển thị · '+who+' · kiểm tra trước khi chia sẻ.');
  if(!p.name)warnings.add('Ô chưa có tên '+who);
  if(c.names&&sensitive(rawName))warnings.add('Ẩn tên có thông tin riêng tư '+who);
  if(c.bio&&sensitive(p.bio||''))warnings.add('Kiểm tra thông tin riêng tư '+who);
