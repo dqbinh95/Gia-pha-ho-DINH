@@ -2,3 +2,10 @@ tmp/
 output/
 node_modules/
 __pycache__/
+.wrangler/
+.dev.vars*
+accounts/generated.mjs
+public/index.html
+public/print/
+*.sqlite*
+*.key

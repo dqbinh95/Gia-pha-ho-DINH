@@ -1,0 +1,13 @@
+{
+  "name": "gia-pha-ho-dinh",
+  "main": "accounts/worker.mjs",
+  "compatibility_date": "2026-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "build": { "command": "node accounts/build.cjs", "watch_dir": "accounts/schema.sql" },
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/", "/index.html"] },
+  "durable_objects": {
+    "bindings": [{ "name": "FAMILY", "class_name": "FamilyRegistry" }]
+  },
+  "migrations": [{ "tag": "accounts-v1", "new_sqlite_classes": ["FamilyRegistry"] }]
+}
