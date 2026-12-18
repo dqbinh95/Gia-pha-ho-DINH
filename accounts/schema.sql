@@ -28,3 +28,6 @@ CREATE TABLE IF NOT EXISTS oauth(state TEXT PRIMARY KEY, verifier TEXT, expires 
 CREATE INDEX IF NOT EXISTS member_trees ON memberships(uid);
 CREATE INDEX IF NOT EXISTS owned ON trees(owner);
 CREATE INDEX IF NOT EXISTS invited ON links(tid,email);
+CREATE TABLE IF NOT EXISTS legacy_copies(
+ uid TEXT PRIMARY KEY REFERENCES users(id), tid TEXT UNIQUE NOT NULL REFERENCES trees(id)
+);

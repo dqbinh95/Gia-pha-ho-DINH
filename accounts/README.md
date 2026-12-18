@@ -37,6 +37,8 @@ Dùng cửa sổ riêng tư hoặc hồ sơ trình duyệt khác trên cùng má
 
 Ứng dụng lấy phần giao diện và logic từ `index.html`, bỏ toàn bộ cây nhúng trước khi tạo trang cho từng người. Không tự đọc bản nháp của website cũ. Không chuyển dữ liệu thật trong quá trình thử.
 
+Trên trang tài khoản Cloudflare, quản trị viên chọn **Cây của tôi → Lấy lại cây cũ** trong đúng trình duyệt đã sửa gia phả. Khi có dữ liệu trên máy, ứng dụng chỉ dùng bản đã lưu. Bản nháp chưa lưu vẫn ở trang cũ. Nếu không có dữ liệu trình duyệt, hộp thoại ghi rõ nguồn là bản công khai. Kiểm tra nguồn và số người trước khi xác nhận. Ứng dụng tạo một cây riêng, đọc lại toàn bộ trạng thái để so sánh và ngăn sao chép trùng. Từ đó, dùng **Mở bản riêng** để chỉnh sửa trên tài khoản. Hai bản lưu độc lập.
+
 Để chuyển sau khi được duyệt, lấy bản sao đầy đủ từ đúng trình duyệt lưu cây. Kiểm tra bản đã lưu và bản nháp. Bản JSON có schema `gia-pha/1` hoặc `dinh-tree/1` được nhập thành một cây mới từ trạng thái thành viên, lựa chọn và kiểu trình bày. Cấu hình máy in, lịch sử và góc nhìn tạm thời của bản cũ không được nhập. Trường hợp dùng bản in tự cân bằng hoặc cây có thay đổi chưa lưu cần đối chiếu tọa độ riêng. Kiểm tra số người, họ tên, quan hệ, thứ tự, năm, ghi chú, ảnh, tọa độ và dải ngang trước khi chuyển sang cây mới. Duy trì bản gốc để có thể quay lại. Các bản đã công khai trước đây vẫn có thể truy cập qua trang cũ, kho mã hoặc bản tải xuống.
 
 Hướng dẫn sau dành cho máy chủ Node.js độc lập. Chạy một tiến trình với SQLite trên đĩa bền vững. Không phục vụ thư mục dự án như thư mục tệp công khai. Chỉ máy chủ ứng dụng được phép trả các tài nguyên đã liệt kê.

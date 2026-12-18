@@ -54,11 +54,43 @@ async function home(){
  if(me.status==='pending'){
   shell('<div class="pane stack"><h1>Đang chờ duyệt</h1><p>Tài khoản '+esc(me.email)+' đã đăng ký. Khi được duyệt, bạn có thể tạo cây riêng hoặc nhận lời mời.</p>'+btn('reload','Kiểm tra trạng thái','primary')+'</div>');return
  }
- trees=(await api('trees')).trees
+ const data=await api('trees')
+ trees=data.trees
+ const legacy=me.admin&&location.pathname==='/tai-khoan'
+ const original=legacy?'<div class="pane line"><div><b>Gia phả họ Đinh · Trang cũ</b><small>'+(data.legacyId?'Đã có bản riêng trong tài khoản. Hai bản lưu độc lập.':'Bản cũ lưu trên trình duyệt. Bạn có thể sao chép bản đã lưu vào tài khoản.')+'</small></div><div class="tools"><a class="btn" href="/" target="_blank" rel="noopener">Mở cây cũ</a>'+(data.legacyId?'<a class="btn primary" href="/tree/'+data.legacyId+'">Mở bản riêng</a>':btn('legacy','Lấy lại cây cũ','primary'))+'</div></div>':''
  const invitation=key('invite')?'<div class="strip line"><div><b>Bạn có lời mời tham gia gia phả</b><small>Dùng email '+esc(me.email)+' để xác nhận.</small></div><div class="tools">'+btn('accept','Nhận lời mời','primary')+btn('forget','Bỏ qua')+'</div></div>':''
  shell('<div class="line"><div><div class="over">Xin chào, '+esc(me.name)+'</div><h1>Cây của tôi</h1></div><div class="tools">'+btn('import','Nhập bản sao JSON')+btn('new','＋ Tạo cây mới','primary')+'</div></div>'+invitation+
  '<div class="strip line"><div><b>'+me.total+' cây sở hữu · '+trees.filter(t=>t.role!=='owner').length+' cây được mời</b><small>Cây mới mặc định riêng tư. Bạn chọn người được xem và chỉnh sửa.</small></div><small>Dung lượng '+mb(me.bytes)+' / '+me.quota+' MB</small></div>'+
- (trees.length?'<div class="grid">'+trees.map(treeCard).join('')+'</div>':'<div class="empty">'+art+'<h2>Bắt đầu từ một người</h2><p>Đặt tên cây, thêm người đầu tiên rồi nối các thế hệ trong gia đình.</p>'+btn('new','Tạo cây đầu tiên','primary')+'</div>'))
+ original+(trees.length?'<div class="grid">'+trees.map(treeCard).join('')+'</div>':legacy?'':'<div class="empty">'+art+'<h2>Bắt đầu từ một người</h2><p>Đặt tên cây, thêm người đầu tiên rồi nối các thế hệ trong gia đình.</p>'+btn('new','Tạo cây đầu tiên','primary')+'</div>'))
+}
+const legacyKey='dinh:tree:local:v1'
+let pendingCopy
+async function previewLegacy(){
+ if(!me.admin||location.pathname!=='/tai-khoan')return
+ pendingCopy=null
+ const current=localStorage.getItem(legacyKey)
+ let state,origin,hasDraft=false
+ if(current!==null){
+  try{
+   const record=JSON.parse(current)
+   state=JSON.parse(record.saved)
+   if(!Array.isArray(state?.[0])||!state[0].length||!state[2])throw Error()
+   origin='Bản đã lưu trên trình duyệt này'+(record.savedTime?' · '+esc(record.savedTime):'')
+   hasDraft=!!record.draft
+  }catch{throw Error('Không đọc được bản đã lưu. Dữ liệu gốc vẫn được giữ nguyên. Hãy mở cây cũ để kiểm tra.')}
+ }else{
+  const res=await fetch('/',{cache:'no-store'})
+  const raw=(await res.text()).match(/<script id="seed"[^>]*>([\s\S]*?)<\/script>/)?.[1]
+  if(!res.ok||!raw)throw Error('Không tìm thấy cây cũ.')
+  const families=JSON.parse(raw)
+  for(const f of families)f.members.forEach((p,i)=>{if(p.lineage===undefined)p.lineage=i===0})
+  state=[families,families.find(f=>f.up===null).members[0].id,{w:248,h:148,font:'Playfair Display',size:20}]
+  origin='Chỉ tìm thấy bản công khai. Nếu đã sửa ở máy hoặc trình duyệt khác, hãy hủy và mở lại trên thiết bị đó.'
+ }
+ const count=state[0].flatMap(f=>f.members).filter(p=>p.name).length
+ const levels=Math.max(...state[0].map(f=>f.level))
+ pendingCopy={state,current,count,levels}
+ ask('Lấy lại gia phả họ Đinh','<p>'+origin+'</p><b>'+count+' thành viên · '+levels+' đời</b>'+(hasDraft?'<p class="pending">Có bản nháp chưa lưu. Bản sao sẽ bỏ qua thay đổi trong nháp và giữ nguyên nháp trên máy.</p>':'')+'<p>Tạo cây riêng trong tài khoản hiện tại trên Cloudflare, gồm hồ sơ, ảnh, ghi chú và bố cục. Cây cũ giữ nguyên.</p>','legacy',current===null?'Sao chép bản công khai':'Sao chép bản đã lưu')
 }
 const quotaInput=v=>input('Hạn mức (MB)','quota','number','min="1" max="10000" value="'+v+'"')
 function rows(items,fn){return items.map(fn).join('')||'<small>Chưa có.</small>'}
@@ -98,7 +130,8 @@ const titleBox=input('Tên gia phả','title','text','maxlength="80" placeholder
 async function go(code){
  const [k,id,target,action]=code.split(':')
  if(k==='login'||k==='register'){mode=k;auth()}
- if(k==='close')box.close()
+ if(k==='close'){pendingCopy=null;box.close()}
+ if(k==='legacy')await previewLegacy()
  if(k==='copy'){try{await navigator.clipboard.writeText($('url').value);box.close();toast('Đã sao chép liên kết')}catch{$('url').select()}}
  if(k==='logout'){
   const activation=key('activate'),invite=key('invite')
@@ -136,6 +169,17 @@ async function go(code){
 }
 async function submitForm(form){
  const [k,id]=form.dataset.action.split(':'),o=Object.fromEntries(new FormData(form))
+ if(k==='legacy'){
+  if(!pendingCopy||pendingCopy.current!==localStorage.getItem(legacyKey))throw Error('Cây cũ đã thay đổi. Hãy hủy và kiểm tra lại.')
+  const {state,count,levels}=pendingCopy
+  const r=await api('trees',{source:legacyKey,title:'Gia phả họ Đinh',state})
+  pendingCopy=null
+  const saved=await api('trees/'+r.id)
+  if(saved.role!=='owner'||JSON.stringify(saved.state)!==JSON.stringify(state))throw Error('Đã tạo bản riêng nhưng chưa xác nhận được dữ liệu. Mở Cây của tôi để kiểm tra.')
+  box.innerHTML='<div class="stack"><h2>Đã đối chiếu bản sao</h2><b>'+count+' thành viên · '+levels+' đời</b><p>Dữ liệu và bố cục trên máy chủ khớp bản đã chọn. Cây cũ và bản nháp trên máy vẫn được giữ nguyên.</p><a class="btn primary" href="/tree/'+r.id+'">Mở cây trong tài khoản</a>'+btn('close','Đóng')+'</div>'
+  info=await api('me');me=info.user;await home()
+  return
+ }
  if(['setup','register','login'].includes(k)){
   await api(k,{...o,key:k==='setup'?key('setup'):key('activate')})
   sessionStorage.removeItem('activate');sessionStorage.removeItem('setup')
