@@ -43,6 +43,7 @@ async function check(){
  const uid=(await u('me')).user.id
  await u('trees',null,403)
  await a('admin',{action:'active',id:uid})
+ await u('trees',{title:'Bản cũ',state,source:'dinh:tree:local:v1'},403)
  await u('admin',null,403)
  await a('admin',{action:'settings',policy:'closed',quota:100})
  await w('register',{name:'An',email:'an@example.com',password},403)
@@ -95,6 +96,27 @@ async function check(){
  await p.goto(home);await p.waitForSelector('[name=email]');await shot('dang-nhap')
  await p.fill('[name=email]',email);await p.fill('[name=password]',password);await click('form .primary')
  await p.waitForSelector('.card');await shot('cay-cua-toi')
+ if(worker){
+  await go('legacy');await p.waitForSelector('text=Sao chép bản công khai');await go('close')
+  const sample=structuredClone(after)
+  sample[0][1].members[0].note='Ghi chú trên máy'
+  const draft=structuredClone(sample);draft[0][0].xy[0]-=147
+  const raw=JSON.stringify({saved:JSON.stringify(sample),draft:JSON.stringify(draft),savedTime:'Hôm qua',log:[],undo:[]})
+  await p.evaluate(s=>localStorage.setItem('dinh:tree:local:v1',s),raw)
+  await go('legacy');await p.waitForSelector('text=Sao chép bản đã lưu')
+  assert((await p.textContent('dialog')).includes('bỏ qua thay đổi trong nháp'))
+  await click('dialog .primary')
+  await p.waitForSelector('text=Đã đối chiếu bản sao')
+  const copied=(await a('trees')).legacyId
+  assert.deepEqual((await a('trees/'+copied)).state,sample)
+  assert.equal(await p.evaluate(()=>localStorage.getItem('dinh:tree:local:v1')),raw)
+  await a('trees',{state,title:'Bản trùng',source:'dinh:tree:local:v1'},409)
+  await v('trees/'+copied,null,403)
+  await go('close');await p.reload()
+  await p.waitForSelector('text=Mở bản riêng')
+  assert.equal(await p.locator('[data-go=legacy]').count(),0)
+  console.log('Saved state exact, draft skipped and preserved, private and duplicate blocked')
+ }
  await go('admin');await p.waitForSelector('[name=policy]');await shot('quan-tri')
  await go('home');await go('new')
  await p.fill('[name=title]','Cây thử');await p.fill('[name=root]','Nguyễn An');await p.selectOption('[name=sex]','1')
@@ -103,7 +125,7 @@ async function check(){
  await click('#commit');await p.waitForFunction(()=>!dirty&&cloud.version===2)
  await p.reload();assert.equal(await p.evaluate(()=>tree[0].members[0].note),'Ghi chú mới')
  await p.goto(home)
- await p.locator('.card').filter({hasText:'Gia phả họ Đinh'}).locator('a').click()
+ await p.locator('.card').filter({hasText:'Gia phả họ Đinh · Mẫu'}).locator('a').click()
  await p.waitForSelector('#rail');await click('#fit');await shot('so-do')
  await p.evaluate(()=>{select(10);zoom(1,...chart.pos[10])})
  const rect=await p.locator('#v [data-p="10"]').boundingBox()

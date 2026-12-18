@@ -224,9 +224,12 @@ async function passwordHash(password,salt=token()){
    if(route==='/api/trees'){
     if(!post){
      const trees=all("SELECT t.id,t.title,t.version,t.updated,CASE WHEN t.owner=? THEN 'owner' ELSE m.role END role, (SELECT count(*) FROM json_each(t.state,'$[0]') f,json_each(f.value,'$.members')) people FROM trees t LEFT JOIN memberships m ON m.tid=t.id AND m.uid=? WHERE t.owner=? OR m.uid IS NOT NULL ORDER BY t.updated DESC",uid,uid,uid)
-     return send({trees})
+     const legacyId=user.admin?get('SELECT tid FROM legacy_copies WHERE uid=?',uid)?.tid:null
+     return send({trees,legacyId:legacyId||null})
     }
     const id=randomUUID(),title=field(b.title)
+    const legacy=b.source==='dinh:tree:local:v1'
+    if(legacy)check(user.admin&&b.state,'Chỉ quản trị viên được nhập cây cũ.',403)
     let state=b.state
     if(!state){
      check([0,1,2].includes(b.sex))
@@ -234,7 +237,9 @@ async function passwordHash(password,salt=token()){
     }
     const raw=stateText(state)
     transaction(()=>{
+     if(legacy)check(!get('SELECT tid FROM legacy_copies WHERE uid=?',uid),'Đã tạo bản sao trước đó. Mở lại Cây của tôi để xem.',409)
      run('INSERT INTO trees VALUES(?,?,?,1,?,?)',id,uid,title,raw,Date.now())
+     if(legacy)run('INSERT INTO legacy_copies VALUES(?,?)',uid,id)
      quota(uid);log(uid,'Tạo cây',id)
     })
     return send({id})
