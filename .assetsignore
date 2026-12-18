@@ -1,0 +1,6 @@
+*
+!index.html
+!print/
+!print/*.css
+!print/*.js
+!print/*.txt

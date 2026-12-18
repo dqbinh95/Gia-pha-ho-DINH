@@ -1,0 +1,36 @@
+'use strict'
+const fs=require('node:fs'),path=require('node:path')
+// Use the offline editor, discarding the public seed before filling any private fields.
+let html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8')
+function swap(pattern,replacement){
+ const before=html
+ html=html.replace(pattern,()=>replacement)
+ if(html===before)throw Error('Editor template changed: '+pattern)
+}
+swap(/<script id="seed"[^>]*>[\s\S]*?<\/script>/,'<!--PRIVATE_TREE-->')
+if(html.split('<script id="logic">')[0].includes('id="seed"')||!html.includes('<!--PRIVATE_TREE-->'))throw Error('Unsafe template')
+swap('<title>Đinh tộc gia phả</title>','<title><!--TITLE--></title>')
+swap('<h1>Đinh tộc gia phả</h1>','<h1>$'+'{esc(document.title)}</h1>')
+swap("const title='Đinh tộc gia phả',caption=","const title=esc(document.title),caption=")
+swap(/const modes=\{all:[^\r\n]+/,"const modes={all:'Tất cả',men:'Nam trong họ',women:'Nữ trong họ',line:'Người trong họ',hideM:'Ẩn nam trong họ',hideF:'Ẩn nữ trong họ'};")
+swap('Bộ lọc nam/nữ Đinh','Bộ lọc nam/nữ trong họ')
+swap('người trong tệp · Đời','thành viên · Đời')
+swap('if(!visible.length){chart=null;','if(!visible.length){chart=null;window.drawColumnLabels?.();')
+swap('const balanced=locked||partialView()||printView;','const balanced=(locked&&!cloud)||partialView()||printView;')
+swap('Bản đã lọc, chỉ xem. Người bị ẩn không có trong dữ liệu tệp.','Bạn đang xem cây ở chế độ chỉ đọc.')
+swap(" $('levels').innerHTML=html"," $('levels').innerHTML=html;window.drawColumnLabels?.()")
+swap(/const target=new Map\(\[\['#nhanh-tam'.*?;/,'const target=null;')
+swap(/\$\('lam'\).hidden=!visible\.some\([^\n]+/,"$('lam').hidden=true;")
+swap("const storageName='dinh:tree:local:v1'+","const cloud=JSON.parse($('account')?.textContent||'null');\nconst storageName=cloud?'gp:'+cloud.uid+':'+cloud.id+':'+cloud.version:'dinh:tree:local:v1'+")
+swap(/startStore\(\);\r?\nwindow.onbeforeunload/,"if(cloud)sel=cloud.selected;\nstartStore();\nwindow.onbeforeunload")
+swap('function memberCard(p,level,st,l=0,y=0){',"const paperColor=p=>['#e5f2ff','#ffebf1','#f2f4f4'][p.sex];\nfunction memberCard(p,level,st,l=0,y=0){")
+swap('fill="#fffaed" stroke="#977036"', 'fill="\'+paperColor(p)+\'" stroke="#977036"')
+swap('fill="#fff9ea" stroke="#96723f"', 'fill="\'+paperColor(p)+\'" stroke="#96723f"')
+swap("const header=['Đời '+t.level,info.years]","const header=['Đời '+t.level,['Nam','Nữ','Chưa rõ'][p.sex],info.years]")
+swap("const storageName=cloud?","let storageName=cloud?")
+swap("function paintStore(){","function paintStore(){\n if(window.paintCloud)return window.paintCloud();")
+html=html.replaceAll('localStorage.',"(cloud?sessionStorage:localStorage).")
+html=html.replaceAll('src="print/','src="/print/').replaceAll('href="print/','href="/print/')
+swap(/<\/body><\/html>\s*$/,'<link rel="stylesheet" href="/editor.css"><script src="/api.js"></script><script src="/editor.js"></script></body></html>')
+module.exports=require('./render.cjs')(html)
+module.exports.html=html

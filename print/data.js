@@ -7,7 +7,7 @@ const PressData=(()=>{
  const str=(s,n)=>typeof s==='string'&&s.length<=n&&!/[\u0000-\u0008\u000b-\u001f\ufffe\uffff]/.test(s);
  const color=c=>typeof c==='string'&&/^#[\da-f]{6}$/i.test(c);
  function keys(x,names){check(x&&Object.getPrototypeOf(x)===Object.prototype&&Object.keys(x).every(k=>names.split(' ').includes(k)),'Có trường không hỗ trợ trong dữ liệu')}
- function validate(state){
+ function validate(state,allowedFonts=fonts){
  check(Array.isArray(state)&&state.length===3);
  const [a,selected,st]=state;
  check(Array.isArray(a)&&a.length>0&&a.length<=5000&&a.filter(t=>t.up===null).length===1,'Cần đúng một gốc và tối đa 5.000 gia đình');
@@ -30,12 +30,12 @@ const PressData=(()=>{
  check(id(+key)&&String(+key)===key&&Array.isArray(point)&&point.length===2&&num(point[0],-20,20)&&num(point[1],-24,24),'Sai tọa độ dải ngang')
  }
  }
- check(num(st.w,120,700)&&num(st.h,80,600)&&num(st.size,6,100)&&Object.hasOwn(fonts,st.font),'Sai kiểu ô');
+ check(num(st.w,120,700)&&num(st.h,80,600)&&num(st.size,6,100)&&Object.hasOwn(allowedFonts,st.font),'Sai kiểu ô');
  if(st.types){
  keys(st.types,'level role name note');
  for(const t of Object.values(st.types)){
  keys(t,'color face px bold italic');
- check((t.color===undefined||color(t.color))&&(t.face===undefined||Object.hasOwn(fonts,t.face))&&(t.px===undefined||num(t.px,6,100))&&['bold','italic'].every(k=>t[k]===undefined||typeof t[k]==='boolean'))
+ check((t.color===undefined||color(t.color))&&(t.face===undefined||Object.hasOwn(allowedFonts,t.face))&&(t.px===undefined||num(t.px,6,100))&&['bold','italic'].every(k=>t[k]===undefined||typeof t[k]==='boolean'))
  }}
  if(st.lines){
  const l=st.lines;keys(l,'start width corner base palette dots rows');
@@ -126,3 +126,4 @@ const PressData=(()=>{
  }
  return {capture,limit,validate,freeze,check,color,local,pack,unpack,archive,version,restore}
 })();
+if(typeof module!=='undefined'&&module.exports)module.exports=PressData.validate;
